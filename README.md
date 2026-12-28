@@ -30,19 +30,19 @@ portal-tka-mim-basin/
 
 ## Cara Menghubungkan ke GitHub & Mengaktifkan GitHub Pages
 
-1. Buat repositori publik baru di GitHub, misalnya **`portal-tka-mim-basin`**.
-2. Unggah seluruh isi folder ini (`index.html`, `data-tka.json`, `.nojekyll`, `assets/`, dan `README.md`) ke branch `main`.
+1. Repositori GitHub: **`leeriza09-can/potral-tka-mim-basin`**.
+2. Pastikan seluruh isi folder ini (`index.html`, `data-tka.json`, `.nojekyll`, `assets/`, dan `README.md`) berada di branch `main`.
 3. Buka tab **Settings → Pages** di repositori GitHub Anda:
    - Pada **Source**, pilih **Deploy from a branch**.
    - Pada **Branch**, pilih `main` dan folder `/ (root)`, lalu klik **Save**.
 4. Tunggu ±1–2 menit hingga tautan portal aktif di:
-   `https://<username-github-anda>.github.io/portal-tka-mim-basin/`
+   `https://leeriza09-can.github.io/potral-tka-mim-basin/`
 
 ## Cara Guru Memperbarui Nilai Siswa di GitHub
 
 - **Cara 1 — Sinkronisasi Langsung dari Panel Guru (1 Klik):**
-  1. Buat GitHub *Fine-Grained Personal Access Token* dengan akses hanya pada repositori `portal-tka-mim-basin` dan izin **Contents: Read and write**.
-  2. Masuk ke **Akun Guru → Hubungkan GitHub**, masukkan Username GitHub, Nama Repository, Branch (`main`), dan Token tersebut.
+  1. Buat GitHub *Fine-Grained Personal Access Token* dengan akses hanya pada repositori `potral-tka-mim-basin` dan izin **Contents: Read and write**.
+  2. Masuk ke **Akun Guru → Hubungkan GitHub** (Username `leeriza09-can`, Repository `potral-tka-mim-basin`, dan Branch `main` sudah terisi otomatis), lalu masukkan Token tersebut.
   3. Setiap selesai input atau impor Excel, klik **Kirim Data ke GitHub**.
 - **Cara 2 — Unggah Manual Tanpa Token:**
   1. Di **Akun Guru → Hubungkan GitHub**, klik **Unduh data-tka.json**.
