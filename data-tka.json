@@ -1,0 +1,53 @@
+{
+  "portal": "PORTAL TKA MI MUHAMMADIYAH BASIN",
+  "version": 1,
+  "updatedAt": "2026-12-28T00:00:00.000Z",
+  "subjects": [
+    "Bahasa Indonesia",
+    "Matematika"
+  ],
+  "settings": {
+    "academicYear": "2026/2027",
+    "teacherSign": "Dewan Guru MI Muhammadiyah Basin",
+    "headmaster": "Kepala MI Muhammadiyah Basin"
+  },
+  "teacherAuth": {
+    "username": "guru",
+    "passwordHash": "8eda58936fafa322b714d4486b71e66c1157eec549797d2756ee826fb050f19d"
+  },
+  "students": [
+    {
+      "nis": "2026001",
+      "nama": "Ahmad Fauzan Pratama",
+      "kelas": "VI A",
+      "scores": {
+        "Bahasa Indonesia": 92,
+        "Matematika": 88
+      },
+      "ucapan": "Alhamdulillah, selamat atas capaian luar biasa dalam TKA! Terus pertahankan semangat belajar, rendah hati, dan jadilah generasi Muhammadiyah yang berilmu serta berakhlak mulia.",
+      "isSample": true
+    },
+    {
+      "nis": "2026002",
+      "nama": "Aisyah Putri Ramadhani",
+      "kelas": "VI A",
+      "scores": {
+        "Bahasa Indonesia": 95,
+        "Matematika": 94
+      },
+      "ucapan": "MasyaAllah, prestasi yang sangat membanggakan! Semoga ilmu yang diraih membawa keberkahan dan menjadi langkah awal menuju cita-cita mulia di jenjang berikutnya.",
+      "isSample": true
+    },
+    {
+      "nis": "2026003",
+      "nama": "Muhammad Rayhan Hakim",
+      "kelas": "VI B",
+      "scores": {
+        "Bahasa Indonesia": 84,
+        "Matematika": 79
+      },
+      "ucapan": "Selamat atas hasil baik yang telah diraih! Setiap usaha keras tidak pernah sia-sia. Terus asah kemampuan literasi dan numerasimu agar semakin gemilang di masa depan.",
+      "isSample": true
+    }
+  ]
+}

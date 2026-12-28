@@ -1,0 +1,3793 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PORTAL TKA MI MUHAMMADIYAH BASIN</title>
+  <meta name="description" content="Portal Resmi Hasil Tes Kemampuan Akademik (TKA) MI Muhammadiyah Basin — Terakreditasi A. Akses nilai TKA untuk siswa dan panel pengelolaan data untuk guru." />
+  <link id="app-favicon" rel="icon" type="image/png" href="assets/logo-mim-basin.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script defer src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js"></script>
+  <style>
+    :root {
+      /* Gradasi Ungu-Biru Utama Portal TKA MIM Basin */
+      --bg-grad-start: #3b1c7a;
+      --bg-grad-mid: #4338ca;
+      --bg-grad-end: #1d4ed8;
+      --brand-purple: #5b21b6;
+      --brand-indigo: #4338ca;
+      --brand-blue: #2563eb;
+      --brand-sky: #3b82f6;
+      --brand-gold: #eab308;
+      --brand-gold-soft: #fef9c3;
+
+      /* Permukaan & Tipografi */
+      --surface: #ffffff;
+      --surface-soft: #f8fafc;
+      --surface-tint: #eef2ff;
+      --border: #e2e8f0;
+      --border-strong: #cbd5e1;
+      --text-primary: #0f172a;
+      --text-secondary: #475569;
+      --text-muted: #64748b;
+
+      /* Status Semantik */
+      --success: #059669;
+      --success-bg: #ecfdf5;
+      --info: #2563eb;
+      --info-bg: #eff6ff;
+      --warning: #d97706;
+      --warning-bg: #fffbeb;
+      --danger: #dc2626;
+      --danger-bg: #fef2f2;
+
+      /* Radius & Elevasi */
+      --radius-sm: 10px;
+      --radius-md: 14px;
+      --radius-lg: 20px;
+      --radius-xl: 26px;
+      --shadow-card: 0 24px 60px -16px rgba(15, 23, 66, 0.34), 0 4px 16px -4px rgba(15, 23, 66, 0.14);
+      --shadow-sm: 0 2px 8px rgba(15, 23, 66, 0.06);
+      --transition: 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      min-height: 100%;
+      font-family: 'Plus Jakarta Sans', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      color: var(--text-primary);
+      background: linear-gradient(135deg, var(--bg-grad-start) 0%, var(--bg-grad-mid) 44%, var(--bg-grad-end) 100%);
+      background-attachment: fixed;
+      -webkit-font-smoothing: antialiased;
+      line-height: 1.55;
+    }
+
+    /* Kedalaman atmosfer halus pada gradasi ungu-biru */
+    body::before,
+    body::after {
+      content: '';
+      position: fixed;
+      pointer-events: none;
+      border-radius: 50%;
+      z-index: 0;
+      filter: blur(80px);
+    }
+
+    body::before {
+      width: 480px;
+      height: 480px;
+      top: -140px;
+      left: -120px;
+      background: rgba(167, 139, 250, 0.28);
+    }
+
+    body::after {
+      width: 520px;
+      height: 520px;
+      bottom: -160px;
+      right: -120px;
+      background: rgba(56, 189, 248, 0.22);
+    }
+
+    .app-shell {
+      position: relative;
+      z-index: 1;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* ==================== HEADER / MASTHEAD ==================== */
+    .topbar {
+      width: 100%;
+      padding: 18px 24px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+      background: rgba(25, 19, 77, 0.22);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+    }
+
+    .topbar-inner {
+      max-width: 1180px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      min-width: 0;
+    }
+
+    .brand-logo-wrap {
+      flex-shrink: 0;
+      width: 56px;
+      height: 64px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      filter: drop-shadow(0 6px 14px rgba(10, 10, 45, 0.35));
+    }
+
+    .brand-logo {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+    }
+
+    .brand-text {
+      min-width: 0;
+    }
+
+    .brand-title {
+      margin: 0;
+      font-size: clamp(1.05rem, 2.2vw, 1.42rem);
+      font-weight: 800;
+      color: #ffffff;
+      letter-spacing: 0.02em;
+      line-height: 1.2;
+    }
+
+    .brand-subtitle {
+      margin: 3px 0 0;
+      font-size: 0.82rem;
+      font-weight: 500;
+      color: rgba(224, 231, 255, 0.9);
+      letter-spacing: 0.01em;
+    }
+
+    .topbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .sync-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: #e0e7ff;
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+    }
+
+    .sync-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #4ade80;
+      flex-shrink: 0;
+    }
+
+    .sync-dot.pending {
+      background: #fbbf24;
+    }
+
+    .user-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 13px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      color: #ffffff;
+      font-size: 0.82rem;
+      font-weight: 600;
+    }
+
+    /* ==================== MAIN CONTAINER ==================== */
+    .main-content {
+      flex: 1;
+      width: 100%;
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 22px 20px 48px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .view {
+      width: 100%;
+      display: none;
+      animation: fadeSlideUp 0.34s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .view.active {
+      display: block;
+    }
+
+    @keyframes fadeSlideUp {
+      from {
+        opacity: 0;
+        transform: translateY(14px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* ==================== PORTAL AUTH / LANDING ==================== */
+    .auth-wrapper {
+      max-width: 490px;
+      margin: 4px auto 0;
+    }
+
+    .hero-emblem-block {
+      text-align: center;
+      margin-bottom: 16px;
+      color: #ffffff;
+    }
+
+    .hero-logo {
+      width: 70px;
+      height: 82px;
+      object-fit: contain;
+      filter: drop-shadow(0 12px 24px rgba(15, 18, 65, 0.42));
+      margin-bottom: 8px;
+    }
+
+    .hero-heading {
+      margin: 0;
+      font-size: clamp(1.2rem, 2.6vw, 1.5rem);
+      font-weight: 800;
+      letter-spacing: 0.015em;
+      color: #ffffff;
+    }
+
+    .hero-sub {
+      margin: 4px auto 0;
+      max-width: 420px;
+      font-size: 0.86rem;
+      color: rgba(224, 231, 255, 0.92);
+      font-weight: 400;
+    }
+
+    .card {
+      background: var(--surface);
+      border-radius: var(--radius-xl);
+      box-shadow: var(--shadow-card);
+      overflow: hidden;
+    }
+
+    .card-pad {
+      padding: 24px 26px;
+    }
+
+    .role-switcher {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+      padding: 6px;
+      border-radius: var(--radius-md);
+      background: #f1f5f9;
+      margin-bottom: 24px;
+    }
+
+    .role-tab {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 11px 14px;
+      border: none;
+      border-radius: 10px;
+      background: transparent;
+      color: var(--text-secondary);
+      font-family: inherit;
+      font-size: 0.92rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all var(--transition);
+    }
+
+    .role-tab:hover {
+      color: var(--brand-indigo);
+    }
+
+    .role-tab.active {
+      background: linear-gradient(135deg, var(--brand-purple) 0%, var(--brand-blue) 100%);
+      color: #ffffff;
+      box-shadow: 0 6px 16px -4px rgba(67, 56, 202, 0.45);
+    }
+
+    .form-intro {
+      margin: 0 0 20px;
+      font-size: 0.88rem;
+      color: var(--text-secondary);
+      line-height: 1.55;
+    }
+
+    /* ==================== FORM CONTROLS ==================== */
+    .form-group {
+      margin-bottom: 16px;
+    }
+
+    .form-label {
+      display: block;
+      margin-bottom: 6px;
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .input-wrap {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    .input-icon {
+      position: absolute;
+      left: 14px;
+      color: var(--text-muted);
+      pointer-events: none;
+      display: flex;
+      align-items: center;
+    }
+
+    .form-input,
+    .form-select,
+    .form-textarea {
+      width: 100%;
+      padding: 12px 14px;
+      font-family: inherit;
+      font-size: 0.94rem;
+      color: var(--text-primary);
+      background: #f8fafc;
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius-sm);
+      transition: border-color var(--transition), box-shadow var(--transition), background var(--transition);
+    }
+
+    .input-wrap .form-input {
+      padding-left: 42px;
+    }
+
+    .input-wrap .form-input.has-trailing {
+      padding-right: 44px;
+    }
+
+    .form-input:focus,
+    .form-select:focus,
+    .form-textarea:focus {
+      outline: none;
+      background: #ffffff;
+      border-color: var(--brand-indigo);
+      box-shadow: 0 0 0 4px rgba(67, 56, 202, 0.12);
+    }
+
+    .form-textarea {
+      resize: vertical;
+      min-height: 92px;
+    }
+
+    .input-toggle-btn {
+      position: absolute;
+      right: 10px;
+      width: 34px;
+      height: 34px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border: none;
+      border-radius: 8px;
+      background: transparent;
+      color: var(--text-muted);
+      cursor: pointer;
+      transition: background var(--transition), color var(--transition);
+    }
+
+    .input-toggle-btn:hover {
+      background: #e2e8f0;
+      color: var(--text-primary);
+    }
+
+    .form-hint {
+      margin: 5px 0 0;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    /* ==================== BUTTONS ==================== */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 11px 18px;
+      border-radius: var(--radius-sm);
+      border: 1.5px solid transparent;
+      font-family: inherit;
+      font-size: 0.9rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform var(--transition), box-shadow var(--transition), background var(--transition), border-color var(--transition), color var(--transition);
+      text-decoration: none;
+      white-space: nowrap;
+    }
+
+    .btn:active {
+      transform: translateY(1px);
+    }
+
+    .btn:disabled {
+      opacity: 0.58;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    .btn-block {
+      width: 100%;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--brand-purple) 0%, var(--brand-indigo) 50%, var(--brand-blue) 100%);
+      color: #ffffff;
+      box-shadow: 0 10px 24px -6px rgba(67, 56, 202, 0.48);
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      transform: translateY(-1px);
+      box-shadow: 0 14px 28px -6px rgba(67, 56, 202, 0.56);
+    }
+
+    .btn-secondary {
+      background: #eef2ff;
+      color: var(--brand-indigo);
+      border-color: #c7d2fe;
+    }
+
+    .btn-secondary:hover:not(:disabled) {
+      background: #e0e7ff;
+    }
+
+    .btn-outline {
+      background: #ffffff;
+      color: var(--text-primary);
+      border-color: var(--border-strong);
+    }
+
+    .btn-outline:hover:not(:disabled) {
+      background: #f8fafc;
+      border-color: var(--brand-indigo);
+      color: var(--brand-indigo);
+    }
+
+    .btn-ghost-light {
+      background: rgba(255, 255, 255, 0.14);
+      color: #ffffff;
+      border-color: rgba(255, 255, 255, 0.24);
+      padding: 7px 14px;
+      font-size: 0.82rem;
+    }
+
+    .btn-ghost-light:hover:not(:disabled) {
+      background: rgba(255, 255, 255, 0.24);
+    }
+
+    .btn-success {
+      background: #059669;
+      color: #ffffff;
+      box-shadow: 0 8px 18px -6px rgba(5, 150, 105, 0.45);
+    }
+
+    .btn-success:hover:not(:disabled) {
+      background: #047857;
+    }
+
+    .btn-danger {
+      background: #fef2f2;
+      color: var(--danger);
+      border-color: #fecaca;
+    }
+
+    .btn-danger:hover:not(:disabled) {
+      background: #fee2e2;
+    }
+
+    .btn-sm {
+      padding: 7px 12px;
+      font-size: 0.8rem;
+      border-radius: 8px;
+    }
+
+    .btn-icon {
+      padding: 7px;
+      width: 34px;
+      height: 34px;
+      border-radius: 8px;
+    }
+
+    /* ==================== ALERTS ==================== */
+    .alert {
+      display: none;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 12px 14px;
+      border-radius: var(--radius-sm);
+      font-size: 0.85rem;
+      font-weight: 500;
+      margin-bottom: 16px;
+    }
+
+    .alert.show {
+      display: flex;
+    }
+
+    .alert-error {
+      background: var(--danger-bg);
+      color: #991b1b;
+      border: 1px solid #fecaca;
+    }
+
+    .alert-success {
+      background: var(--success-bg);
+      color: #065f46;
+      border: 1px solid #a7f3d0;
+    }
+
+    .alert-info {
+      background: var(--info-bg);
+      color: #1e40af;
+      border: 1px solid #bfdbfe;
+    }
+
+    .alert-warning {
+      background: var(--warning-bg);
+      color: #92400e;
+      border: 1px solid #fde68a;
+    }
+
+    /* Info Demo Accordion */
+    .demo-details {
+      margin-top: 20px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+      font-size: 0.82rem;
+      color: var(--text-secondary);
+    }
+
+    .demo-details summary {
+      cursor: pointer;
+      font-weight: 700;
+      color: var(--brand-indigo);
+      list-style: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .demo-details summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .demo-box {
+      margin-top: 12px;
+      padding: 12px 14px;
+      border-radius: var(--radius-sm);
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .demo-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .mono {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.82rem;
+      background: #e2e8f0;
+      color: #0f172a;
+      padding: 2px 7px;
+      border-radius: 6px;
+      font-weight: 600;
+    }
+
+    /* ==================== STUDENT RESULT VIEW ==================== */
+    .student-container {
+      max-width: 820px;
+      margin: 0 auto;
+    }
+
+    .result-banner {
+      background: linear-gradient(135deg, #31156d 0%, #4338ca 52%, #1d4ed8 100%);
+      color: #ffffff;
+      padding: 28px 30px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      flex-wrap: wrap;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .result-banner::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      height: 4px;
+      background: linear-gradient(90deg, #facc15 0%, #fde047 50%, #f59e0b 100%);
+    }
+
+    .result-banner-left {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .result-banner-logo {
+      width: 64px;
+      height: 74px;
+      object-fit: contain;
+      filter: drop-shadow(0 6px 14px rgba(0, 0, 0, 0.3));
+      flex-shrink: 0;
+    }
+
+    .result-kicker {
+      font-size: 0.74rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: #fde047;
+      margin: 0 0 4px;
+    }
+
+    .result-school-name {
+      margin: 0;
+      font-size: clamp(1.1rem, 2.5vw, 1.42rem);
+      font-weight: 800;
+      letter-spacing: 0.015em;
+    }
+
+    .result-year {
+      margin: 4px 0 0;
+      font-size: 0.84rem;
+      color: rgba(224, 231, 255, 0.92);
+    }
+
+    .student-identity-strip {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 20px;
+      align-items: center;
+      padding: 26px 30px;
+      background: #f8fafc;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .student-name-display {
+      margin: 0;
+      font-size: clamp(1.35rem, 3vw, 1.75rem);
+      font-weight: 800;
+      color: var(--text-primary);
+      letter-spacing: -0.015em;
+    }
+
+    .student-meta-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      margin-top: 10px;
+    }
+
+    .student-meta-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.88rem;
+      color: var(--text-secondary);
+      font-weight: 600;
+    }
+
+    .student-meta-item strong {
+      color: var(--text-primary);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .avg-score-box {
+      min-width: 156px;
+      text-align: center;
+      padding: 16px 20px;
+      border-radius: var(--radius-md);
+      background: linear-gradient(135deg, #4338ca 0%, #2563eb 100%);
+      color: #ffffff;
+      box-shadow: 0 12px 26px -8px rgba(67, 56, 202, 0.45);
+    }
+
+    .avg-score-label {
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      font-weight: 700;
+      color: rgba(224, 231, 255, 0.92);
+    }
+
+    .avg-score-value {
+      font-size: 2.2rem;
+      font-weight: 800;
+      line-height: 1.1;
+      margin: 4px 0 6px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .avg-score-predikat {
+      display: inline-block;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.2);
+      font-size: 0.75rem;
+      font-weight: 700;
+    }
+
+    .result-body {
+      padding: 28px 30px;
+    }
+
+    .section-heading {
+      margin: 0 0 16px;
+      font-size: 1rem;
+      font-weight: 800;
+      color: var(--text-primary);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .scores-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+
+    .score-item {
+      padding: 15px 18px;
+      border-radius: var(--radius-md);
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 8px 16px;
+      align-items: center;
+    }
+
+    .score-subject {
+      font-weight: 700;
+      font-size: 0.95rem;
+      color: var(--text-primary);
+    }
+
+    .score-right {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .score-num {
+      font-size: 1.25rem;
+      font-weight: 800;
+      color: var(--brand-indigo);
+      font-variant-numeric: tabular-nums;
+      min-width: 44px;
+      text-align: right;
+    }
+
+    .score-bar-track {
+      grid-column: 1 / -1;
+      height: 8px;
+      border-radius: 999px;
+      background: #e2e8f0;
+      overflow: hidden;
+    }
+
+    .score-bar-fill {
+      height: 100%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--brand-purple) 0%, var(--brand-indigo) 55%, var(--brand-sky) 100%);
+      width: 0%;
+      transition: width 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 0.74rem;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .badge-istimewa {
+      background: var(--success-bg);
+      color: var(--success);
+    }
+
+    .badge-baik {
+      background: var(--info-bg);
+      color: var(--info);
+    }
+
+    .badge-memadai {
+      background: var(--warning-bg);
+      color: var(--warning);
+    }
+
+    .badge-bimbingan {
+      background: var(--danger-bg);
+      color: var(--danger);
+    }
+
+    .score-summary-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      padding: 14px 18px;
+      border-radius: var(--radius-sm);
+      background: #eef2ff;
+      color: #312e81;
+      font-size: 0.88rem;
+      font-weight: 700;
+      margin-bottom: 26px;
+    }
+
+    /* Kartu Ucapan Selamat & Motivasi */
+    .motivation-card {
+      position: relative;
+      padding: 22px 24px 22px 26px;
+      border-radius: var(--radius-md);
+      background: linear-gradient(135deg, #fefce8 0%, #f5f3ff 55%, #eff6ff 100%);
+      border: 1px solid #e0e7ff;
+      border-left: 5px solid #eab308;
+    }
+
+    .motivation-title {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin: 0 0 10px;
+      font-size: 0.88rem;
+      font-weight: 800;
+      color: #4338ca;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .motivation-text {
+      margin: 0;
+      font-size: 1rem;
+      line-height: 1.7;
+      color: #1e293b;
+      font-weight: 500;
+      white-space: pre-line;
+    }
+
+    .motivation-sign {
+      margin-top: 14px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: #4338ca;
+    }
+
+    .result-actions {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      padding: 20px 30px;
+      background: #f8fafc;
+      border-top: 1px solid var(--border);
+    }
+
+    .print-signatures {
+      display: none;
+    }
+
+    /* ==================== TEACHER PORTAL VIEW ==================== */
+    .teacher-container {
+      width: 100%;
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+      margin-bottom: 20px;
+    }
+
+    .stat-card {
+      background: rgba(255, 255, 255, 0.96);
+      border-radius: var(--radius-md);
+      padding: 18px 20px;
+      box-shadow: 0 12px 30px -12px rgba(15, 23, 66, 0.28);
+    }
+
+    .stat-label {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .stat-value {
+      margin-top: 6px;
+      font-size: 1.75rem;
+      font-weight: 800;
+      color: var(--text-primary);
+      font-variant-numeric: tabular-nums;
+      line-height: 1.15;
+    }
+
+    .stat-sub {
+      margin-top: 4px;
+      font-size: 0.78rem;
+      color: var(--text-secondary);
+    }
+
+    /* Teacher Sub-Navigation */
+    .teacher-tabs {
+      display: flex;
+      gap: 6px;
+      padding: 14px 22px;
+      background: #f8fafc;
+      border-bottom: 1px solid var(--border);
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    .teacher-tab {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 16px;
+      border: none;
+      border-radius: var(--radius-sm);
+      background: transparent;
+      color: var(--text-secondary);
+      font-family: inherit;
+      font-size: 0.88rem;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all var(--transition);
+    }
+
+    .teacher-tab:hover {
+      background: #eef2ff;
+      color: var(--brand-indigo);
+    }
+
+    .teacher-tab.active {
+      background: linear-gradient(135deg, var(--brand-purple) 0%, var(--brand-blue) 100%);
+      color: #ffffff;
+      box-shadow: 0 6px 16px -4px rgba(67, 56, 202, 0.4);
+    }
+
+    .tab-panel {
+      display: none;
+      padding: 24px 26px 28px;
+    }
+
+    .tab-panel.active {
+      display: block;
+    }
+
+    .toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 18px;
+    }
+
+    .toolbar-left,
+    .toolbar-right {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .search-input {
+      min-width: 268px;
+      padding: 10px 14px 10px 38px;
+      font-size: 0.88rem;
+    }
+
+    .filter-select {
+      width: auto;
+      min-width: 140px;
+      padding: 10px 14px;
+      font-size: 0.88rem;
+    }
+
+    /* Data Table */
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.85rem;
+    }
+
+    thead th {
+      text-align: left;
+      padding: 12px 11px;
+      background: #f1f5f9;
+      color: #334155;
+      font-size: 0.74rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.035em;
+      white-space: nowrap;
+      border-bottom: 1px solid var(--border);
+    }
+
+    tbody td {
+      padding: 11px 11px;
+      border-bottom: 1px solid #f1f5f9;
+      vertical-align: middle;
+      color: var(--text-primary);
+    }
+
+    tbody tr:last-child td {
+      border-bottom: none;
+    }
+
+    tbody tr:hover {
+      background: #f8fafc;
+    }
+
+    .num-cell {
+      font-variant-numeric: tabular-nums;
+      font-weight: 700;
+    }
+
+    .avg-stack {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 4px;
+    }
+
+    .msg-preview {
+      max-width: 165px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      color: var(--text-secondary);
+      font-size: 0.8rem;
+    }
+
+    .row-actions {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 46px 20px;
+      color: var(--text-secondary);
+    }
+
+    .empty-state h3 {
+      margin: 12px 0 6px;
+      color: var(--text-primary);
+      font-size: 1.05rem;
+    }
+
+    .empty-state p {
+      margin: 0 0 18px;
+      font-size: 0.88rem;
+    }
+
+    /* ==================== EXCEL TAB ==================== */
+    .two-col-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+    }
+
+    .panel-box {
+      padding: 22px;
+      border-radius: var(--radius-md);
+      background: #f8fafc;
+      border: 1px solid var(--border);
+    }
+
+    .panel-box h3 {
+      margin: 0 0 8px;
+      font-size: 1.02rem;
+      font-weight: 800;
+      color: var(--text-primary);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .panel-box p {
+      margin: 0 0 14px;
+      font-size: 0.86rem;
+      color: var(--text-secondary);
+    }
+
+    .col-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin-bottom: 16px;
+    }
+
+    .col-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 11px;
+      border-radius: 999px;
+      background: #ffffff;
+      border: 1px solid #c7d2fe;
+      color: #3730a3;
+      font-size: 0.78rem;
+      font-weight: 700;
+    }
+
+    .col-chip button {
+      border: none;
+      background: none;
+      color: #64748b;
+      font-size: 1rem;
+      line-height: 1;
+      cursor: pointer;
+      padding: 0 2px;
+    }
+
+    .col-chip button:hover {
+      color: var(--danger);
+    }
+
+    .dropzone {
+      position: relative;
+      border: 2px dashed #94a3b8;
+      border-radius: var(--radius-md);
+      background: #ffffff;
+      padding: 28px 20px;
+      text-align: center;
+      cursor: pointer;
+      transition: all var(--transition);
+    }
+
+    .dropzone:hover,
+    .dropzone.dragover {
+      border-color: var(--brand-indigo);
+      background: #eef2ff;
+    }
+
+    .dropzone input[type="file"] {
+      position: absolute;
+      inset: 0;
+      opacity: 0;
+      cursor: pointer;
+      width: 100%;
+      height: 100%;
+    }
+
+    .dropzone-title {
+      margin: 10px 0 4px;
+      font-weight: 700;
+      font-size: 0.94rem;
+      color: var(--text-primary);
+    }
+
+    .dropzone-sub {
+      margin: 0;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    .import-preview-box {
+      display: none;
+      margin-top: 22px;
+      padding: 20px;
+      border-radius: var(--radius-md);
+      background: #ffffff;
+      border: 1.5px solid #c7d2fe;
+    }
+
+    .import-preview-box.show {
+      display: block;
+    }
+
+    .btn-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    /* ==================== SETTINGS & GITHUB ==================== */
+    .quick-add-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin-top: 10px;
+    }
+
+    .quick-chip {
+      padding: 5px 11px;
+      border-radius: 999px;
+      border: 1px dashed #94a3b8;
+      background: #ffffff;
+      color: var(--text-secondary);
+      font-family: inherit;
+      font-size: 0.78rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all var(--transition);
+    }
+
+    .quick-chip:hover {
+      border-color: var(--brand-indigo);
+      color: var(--brand-indigo);
+      background: #eef2ff;
+    }
+
+    .steps-list {
+      margin: 12px 0 0;
+      padding-left: 18px;
+      font-size: 0.84rem;
+      color: var(--text-secondary);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .steps-list strong {
+      color: var(--text-primary);
+    }
+
+    /* ==================== MODAL ==================== */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.62);
+      backdrop-filter: blur(4px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+      z-index: 100;
+      overflow-y: auto;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-card {
+      width: 100%;
+      max-width: 600px;
+      background: #ffffff;
+      border-radius: var(--radius-lg);
+      box-shadow: 0 28px 64px -16px rgba(15, 23, 66, 0.45);
+      overflow: hidden;
+      max-height: 92vh;
+      display: flex;
+      flex-direction: column;
+      animation: fadeSlideUp 0.22s ease-out;
+    }
+
+    .modal-header {
+      padding: 18px 24px;
+      background: linear-gradient(135deg, var(--brand-purple) 0%, var(--brand-blue) 100%);
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .modal-header h2 {
+      margin: 0;
+      font-size: 1.08rem;
+      font-weight: 800;
+    }
+
+    .modal-close {
+      width: 34px;
+      height: 34px;
+      border: none;
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.16);
+      color: #ffffff;
+      font-size: 1.25rem;
+      line-height: 1;
+      cursor: pointer;
+    }
+
+    .modal-close:hover {
+      background: rgba(255, 255, 255, 0.28);
+    }
+
+    .modal-body {
+      padding: 22px 24px;
+      overflow-y: auto;
+    }
+
+    .modal-footer {
+      padding: 16px 24px;
+      background: #f8fafc;
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: flex-end;
+      gap: 10px;
+    }
+
+    .form-grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+
+    .live-avg-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: #eef2ff;
+      color: #3730a3;
+      font-size: 0.82rem;
+      font-weight: 700;
+    }
+
+    /* ==================== TOAST & CONFETTI ==================== */
+    .toast-stack {
+      position: fixed;
+      bottom: 22px;
+      right: 22px;
+      z-index: 200;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      max-width: 360px;
+    }
+
+    .toast {
+      padding: 13px 16px;
+      border-radius: var(--radius-sm);
+      background: #0f172a;
+      color: #ffffff;
+      font-size: 0.86rem;
+      font-weight: 600;
+      box-shadow: 0 16px 36px -8px rgba(15, 23, 42, 0.45);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      animation: fadeSlideUp 0.25s ease-out;
+    }
+
+    .toast.success {
+      background: #065f46;
+    }
+
+    .toast.error {
+      background: #991b1b;
+    }
+
+    #confetti-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 150;
+    }
+
+    /* ==================== FOOTER ==================== */
+    .footer {
+      text-align: center;
+      padding: 18px 20px 26px;
+      color: rgba(224, 231, 255, 0.84);
+      font-size: 0.8rem;
+    }
+
+    .footer strong {
+      color: #ffffff;
+    }
+
+    /* ==================== RESPONSIVE ==================== */
+    @media (max-width: 900px) {
+      .stats-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .two-col-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .topbar {
+        padding: 14px 16px;
+      }
+      .brand-logo-wrap {
+        width: 44px;
+        height: 50px;
+      }
+      .main-content {
+        padding: 20px 14px 42px;
+      }
+      .card-pad,
+      .tab-panel,
+      .result-body {
+        padding: 20px 18px;
+      }
+      .result-banner,
+      .student-identity-strip,
+      .result-actions {
+        padding: 20px 18px;
+      }
+      .student-identity-strip {
+        grid-template-columns: 1fr;
+      }
+      .avg-score-box {
+        width: 100%;
+      }
+      .form-grid-2 {
+        grid-template-columns: 1fr;
+      }
+      .search-input {
+        min-width: 100%;
+      }
+      .toolbar-left,
+      .toolbar-right {
+        width: 100%;
+      }
+      .toolbar-left .input-wrap {
+        flex: 1;
+      }
+    }
+
+    /* ==================== PRINT / PDF LAYOUT ==================== */
+    @media print {
+      @page {
+        size: A4 portrait;
+        margin: 14mm;
+      }
+      body {
+        background: #ffffff !important;
+        color: #0f172a !important;
+      }
+      body::before,
+      body::after,
+      .topbar,
+      .footer,
+      .result-actions,
+      .toast-stack,
+      #confetti-canvas,
+      #view-auth,
+      #view-teacher {
+        display: none !important;
+      }
+      .main-content {
+        padding: 0 !important;
+        max-width: 100% !important;
+      }
+      .student-container {
+        max-width: 100% !important;
+      }
+      .card {
+        box-shadow: none !important;
+        border: 1.5px solid #cbd5e1 !important;
+        border-radius: 10px !important;
+      }
+      .result-banner {
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+      .avg-score-box,
+      .score-bar-fill,
+      .motivation-card,
+      .badge {
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+      .print-signatures {
+        display: flex !important;
+        justify-content: space-between;
+        margin-top: 34px;
+        padding: 0 12px;
+        font-size: 0.88rem;
+      }
+      .sig-col {
+        text-align: center;
+        min-width: 210px;
+      }
+      .sig-space {
+        height: 62px;
+      }
+      .sig-name {
+        font-weight: 800;
+        text-decoration: underline;
+      }
+    }
+  </style>
+</head>
+<body>
+  <canvas id="confetti-canvas" aria-hidden="true"></canvas>
+
+  <div class="app-shell">
+    <!-- TOP BAR -->
+    <header class="topbar">
+      <div class="topbar-inner">
+        <div class="brand">
+          <div class="brand-logo-wrap">
+            <img id="topbar-logo" class="brand-logo" src="assets/logo-mim-basin.png" data-school-logo="1" alt="Logo MI Muhammadiyah Basin" />
+          </div>
+          <div class="brand-text">
+            <h1 class="brand-title">PORTAL TKA MI MUHAMMADIYAH BASIN</h1>
+            <p class="brand-subtitle">Madrasah Ibtidaiyah Muhammadiyah Basin • Terakreditasi A</p>
+          </div>
+        </div>
+        <div class="topbar-actions">
+          <div id="sync-status-pill" class="sync-pill" title="Status sumber data portal">
+            <span id="sync-status-dot" class="sync-dot"></span>
+            <span id="sync-status-text">Siap Digunakan</span>
+          </div>
+          <div id="active-user-chip" class="user-chip" style="display:none;">
+            <span id="active-user-label"></span>
+          </div>
+          <button id="topbar-logout-btn" type="button" class="btn btn-ghost-light" style="display:none;">
+            Keluar
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+      <!-- ==================== VIEW 1: LOGIN (SISWA & GURU) ==================== -->
+      <section id="view-auth" class="view active" aria-label="Halaman Masuk Portal TKA">
+        <div class="auth-wrapper">
+          <div class="hero-emblem-block">
+            <img class="hero-logo" src="assets/logo-mim-basin.png" data-school-logo="1" alt="Logo MI Muhammadiyah Basin" />
+            <h2 class="hero-heading">PORTAL TKA MI MUHAMMADIYAH BASIN</h2>
+            <p class="hero-sub">Layanan Pengumuman Hasil Tes Kemampuan Akademik &amp; Pengelolaan Nilai Siswa</p>
+          </div>
+
+          <div class="card">
+            <div class="card-pad">
+              <!-- Role Tabs -->
+              <div class="role-switcher" role="tablist" aria-label="Pilih Jenis Akun">
+                <button id="tab-btn-siswa" class="role-tab active" role="tab" aria-selected="true" aria-controls="form-siswa-panel" type="button">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
+                  Akun Siswa
+                </button>
+                <button id="tab-btn-guru" class="role-tab" role="tab" aria-selected="false" aria-controls="form-guru-panel" type="button">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+                  Akun Guru
+                </button>
+              </div>
+
+              <!-- FORM LOGIN SISWA -->
+              <div id="form-siswa-panel" role="tabpanel" aria-labelledby="tab-btn-siswa">
+                <p class="form-intro">
+                  Masukkan <strong>NIS</strong> dan <strong>Nama Lengkap Siswa</strong> sesuai data madrasah untuk melihat hasil nilai TKA serta ucapan dari guru.
+                </p>
+
+                <div id="student-login-alert" class="alert alert-error" role="alert"></div>
+
+                <form id="student-login-form" novalidate>
+                  <div class="form-group">
+                    <label class="form-label" for="student-nis">NIS (Nomor Induk Siswa)</label>
+                    <div class="input-wrap">
+                      <span class="input-icon">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><line x1="7" y1="9" x2="17" y2="9"/><line x1="7" y1="13" x2="13" y2="13"/></svg>
+                      </span>
+                      <input id="student-nis" class="form-input" type="text" inputmode="numeric" autocomplete="off" placeholder="Contoh: 2026001" required />
+                    </div>
+                  </div>
+
+                  <div class="form-group">
+                    <label class="form-label" for="student-name">Nama Lengkap Siswa</label>
+                    <div class="input-wrap">
+                      <span class="input-icon">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+                      </span>
+                      <input id="student-name" class="form-input" type="text" autocomplete="name" placeholder="Contoh: Ahmad Fauzan Pratama" required />
+                    </div>
+                  </div>
+
+                  <button id="student-login-submit" type="submit" class="btn btn-primary btn-block">
+                    Lihat Hasil Nilai TKA
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+                  </button>
+                </form>
+              </div>
+
+              <!-- FORM LOGIN GURU -->
+              <div id="form-guru-panel" role="tabpanel" aria-labelledby="tab-btn-guru" style="display:none;">
+                <p class="form-intro">
+                  Masuk menggunakan akun guru untuk memasukkan data siswa, nilai TKA per mata pelajaran, ucapan motivasi, ekspor template Excel, dan sinkronisasi GitHub.
+                </p>
+
+                <div id="teacher-login-alert" class="alert alert-error" role="alert"></div>
+
+                <form id="teacher-login-form" novalidate>
+                  <div class="form-group">
+                    <label class="form-label" for="teacher-username">Username Guru</label>
+                    <div class="input-wrap">
+                      <span class="input-icon">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+                      </span>
+                      <input id="teacher-username" class="form-input" type="text" autocomplete="username" placeholder="Masukkan username guru" required />
+                    </div>
+                  </div>
+
+                  <div class="form-group">
+                    <label class="form-label" for="teacher-password">Password</label>
+                    <div class="input-wrap">
+                      <span class="input-icon">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+                      </span>
+                      <input id="teacher-password" class="form-input has-trailing" type="password" autocomplete="current-password" placeholder="Masukkan password" required />
+                      <button id="toggle-password-btn" class="input-toggle-btn" type="button" aria-label="Tampilkan atau sembunyikan password">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+                      </button>
+                    </div>
+                  </div>
+
+                  <button id="teacher-login-submit" type="submit" class="btn btn-primary btn-block">
+                    Masuk ke Panel Guru
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/><polyline points="10 17 15 12 10 7"/><line x1="15" y1="12" x2="3" y2="12"/></svg>
+                  </button>
+                </form>
+              </div>
+
+              <!-- Panduan Uji Coba (otomatis tersembunyi jika data contoh diganti) -->
+              <details id="demo-guide-details" class="demo-details">
+                <summary>
+                  <span>Panduan Akun Uji Coba Portal</span>
+                  <span>▾</span>
+                </summary>
+                <div class="demo-box">
+                  <div id="demo-student-hint" class="demo-row">
+                    <span><strong>Siswa Contoh:</strong> NIS <span class="mono">2026001</span> • <span class="mono">Ahmad Fauzan Pratama</span></span>
+                    <button id="fill-demo-student-btn" type="button" class="btn btn-secondary btn-sm">Isi Otomatis</button>
+                  </div>
+                  <div class="demo-row">
+                    <span><strong>Akun Guru Default:</strong> <span class="mono">guru</span> / <span class="mono">mimbasin2026</span></span>
+                    <button id="fill-demo-teacher-btn" type="button" class="btn btn-secondary btn-sm">Isi Akun Guru</button>
+                  </div>
+                </div>
+              </details>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== VIEW 2: HASIL TKA SISWA ==================== -->
+      <section id="view-student" class="view" aria-label="Hasil TKA Siswa">
+        <div class="student-container">
+          <div id="student-preview-banner" class="alert alert-info" style="margin-bottom:14px;">
+            <span style="flex:1;"><strong>Mode Pratinjau Guru:</strong> Ini adalah tampilan yang dilihat siswa saat masuk menggunakan NIS dan Nama Lengkap.</span>
+            <button id="back-to-teacher-btn" type="button" class="btn btn-secondary btn-sm">Kembali ke Panel Guru</button>
+          </div>
+
+          <article class="card">
+            <div class="result-banner">
+              <div class="result-banner-left">
+                <img class="result-banner-logo" src="assets/logo-mim-basin.png" data-school-logo="1" alt="Logo MI Muhammadiyah Basin" />
+                <div>
+                  <p class="result-kicker">Pengumuman Hasil Tes Kemampuan Akademik</p>
+                  <h2 class="result-school-name">PORTAL TKA MI MUHAMMADIYAH BASIN</h2>
+                  <p class="result-year" id="res-academic-year">Tahun Pelajaran 2026/2027 • Terakreditasi A</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="student-identity-strip">
+              <div>
+                <h3 id="res-student-name" class="student-name-display">-</h3>
+                <div class="student-meta-list">
+                  <span class="student-meta-item">NIS: <strong id="res-student-nis">-</strong></span>
+                  <span class="student-meta-item">Kelas: <strong id="res-student-kelas">-</strong></span>
+                </div>
+              </div>
+              <div class="avg-score-box">
+                <div class="avg-score-label">Rata-Rata TKA</div>
+                <div id="res-student-avg" class="avg-score-value">0.0</div>
+                <div id="res-student-predikat" class="avg-score-predikat">-</div>
+              </div>
+            </div>
+
+            <div class="result-body">
+              <h4 class="section-heading">
+                <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#4338ca" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+                Rincian Hasil Nilai TKA
+              </h4>
+
+              <div id="res-scores-list" class="scores-list"></div>
+
+              <div class="score-summary-bar">
+                <span>Total Nilai: <strong id="res-total-score">0</strong></span>
+                <span>Jumlah Mata Pelajaran: <strong id="res-subject-count">0</strong></span>
+                <span>Rata-Rata: <strong id="res-avg-inline">0.0</strong></span>
+              </div>
+
+              <div class="motivation-card">
+                <h4 class="motivation-title">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#eab308" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                  Ucapan Selamat &amp; Motivasi dari Guru
+                </h4>
+                <p id="res-motivation-text" class="motivation-text">-</p>
+                <div id="res-motivation-sign" class="motivation-sign">— Dewan Guru MI Muhammadiyah Basin</div>
+              </div>
+
+              <!-- Blok tanda tangan khusus saat Cetak / PDF -->
+              <div class="print-signatures">
+                <div class="sig-col">
+                  <div>Mengetahui,</div>
+                  <div>Kepala MI Muhammadiyah Basin</div>
+                  <div class="sig-space"></div>
+                  <div id="print-headmaster" class="sig-name">Kepala Madrasah</div>
+                </div>
+                <div class="sig-col">
+                  <div id="print-date">Basin, -</div>
+                  <div>Wali Kelas / Guru Pengampu</div>
+                  <div class="sig-space"></div>
+                  <div id="print-teacher-sign" class="sig-name">Dewan Guru MI Muhammadiyah Basin</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="result-actions">
+              <button id="student-logout-btn" type="button" class="btn btn-outline">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+                Keluar / Cek Siswa Lain
+              </button>
+              <button id="print-result-btn" type="button" class="btn btn-primary">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
+                Cetak / Simpan PDF
+              </button>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- ==================== VIEW 3: PANEL GURU ==================== -->
+      <section id="view-teacher" class="view" aria-label="Panel Guru Portal TKA">
+        <div class="teacher-container">
+          <!-- Ringkasan Statistik -->
+          <div class="stats-grid">
+            <div class="stat-card">
+              <div class="stat-label">Total Siswa</div>
+              <div id="stat-total-students" class="stat-value">0</div>
+              <div id="stat-class-count" class="stat-sub">0 kelas terdaftar</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-label">Rata-Rata TKA</div>
+              <div id="stat-avg-score" class="stat-value">0.0</div>
+              <div class="stat-sub">Seluruh siswa &amp; mapel</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-label">Nilai Tertinggi</div>
+              <div id="stat-top-score" class="stat-value">0.0</div>
+              <div id="stat-top-student" class="stat-sub">-</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-label">Mapel Diujikan</div>
+              <div id="stat-subject-count" class="stat-value">2</div>
+              <div id="stat-subject-names" class="stat-sub">Bahasa Indonesia, Matematika</div>
+            </div>
+          </div>
+
+          <!-- Kartu Utama Panel Guru -->
+          <div class="card">
+            <nav class="teacher-tabs" role="tablist" aria-label="Menu Panel Guru">
+              <button class="teacher-tab active" data-tab="panel-students" role="tab" aria-selected="true" type="button">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+                Data Siswa &amp; Nilai
+              </button>
+              <button class="teacher-tab" data-tab="panel-excel" role="tab" aria-selected="false" type="button">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="17"/><line x1="16" y1="13" x2="8" y2="17"/></svg>
+                Template &amp; Impor Excel
+              </button>
+              <button class="teacher-tab" data-tab="panel-settings" role="tab" aria-selected="false" type="button">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+                Mapel &amp; Pengaturan
+              </button>
+              <button class="teacher-tab" data-tab="panel-github" role="tab" aria-selected="false" type="button">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>
+                Hubungkan GitHub
+              </button>
+            </nav>
+
+            <!-- SUB-TAB 1: DATA SISWA -->
+            <div id="panel-students" class="tab-panel active">
+              <div id="unsynced-banner" class="alert alert-warning" role="status">
+                <span style="flex:1;">Ada perubahan data siswa yang belum disinkronkan ke GitHub. Buka tab <strong>Hubungkan GitHub</strong> untuk memperbarui data publik siswa.</span>
+                <button id="goto-github-tab-btn" type="button" class="btn btn-outline btn-sm">Sinkronkan Sekarang</button>
+              </div>
+
+              <div class="toolbar">
+                <div class="toolbar-left">
+                  <div class="input-wrap">
+                    <span class="input-icon">
+                      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+                    </span>
+                    <input id="search-student-input" class="form-input search-input" type="search" placeholder="Cari NIS atau nama siswa..." />
+                  </div>
+                  <select id="filter-kelas-select" class="form-select filter-select" aria-label="Filter berdasarkan kelas">
+                    <option value="">Semua Kelas</option>
+                  </select>
+                </div>
+
+                <div class="toolbar-right">
+                  <button id="quick-download-template-btn" type="button" class="btn btn-secondary btn-sm">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                    Template Excel
+                  </button>
+                  <button id="export-rekap-excel-btn" type="button" class="btn btn-outline btn-sm">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+                    Ekspor Rekap
+                  </button>
+                  <button id="open-add-student-btn" type="button" class="btn btn-primary btn-sm">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+                    Tambah Siswa
+                  </button>
+                </div>
+              </div>
+
+              <div class="table-wrap">
+                <table>
+                  <thead id="students-table-head"></thead>
+                  <tbody id="students-table-body"></tbody>
+                </table>
+              </div>
+            </div>
+
+            <!-- SUB-TAB 2: TEMPLATE & IMPOR EXCEL -->
+            <div id="panel-excel" class="tab-panel">
+              <div class="two-col-grid">
+                <div class="panel-box">
+                  <h3>
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#4338ca" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                    1. Ekspor Template Excel
+                  </h3>
+                  <p>
+                    Unduh file template Excel (.xlsx) yang sudah disusun rapi sesuai daftar mata pelajaran TKA yang aktif saat ini. Isi data seluruh siswa di Microsoft Excel / Google Sheets, lalu unggah kembali pada langkah 2.
+                  </p>
+                  <div class="form-label" style="margin-bottom:8px;">Kolom pada Template Excel:</div>
+                  <div id="template-columns-preview" class="col-chips"></div>
+                  <div class="btn-row">
+                    <button id="download-excel-template-btn" type="button" class="btn btn-primary">
+                      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                      Unduh Template Excel (.xlsx)
+                    </button>
+                    <button id="download-rekap-btn-2" type="button" class="btn btn-outline">
+                      Ekspor Semua Data (.xlsx)
+                    </button>
+                  </div>
+                </div>
+
+                <div class="panel-box">
+                  <h3>
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#059669" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+                    2. Impor Data Siswa dari Excel
+                  </h3>
+                  <p>
+                    Unggah file template yang telah diisi untuk memasukkan banyak siswa sekaligus. Kolom mata pelajaran tambahan pada file Excel akan otomatis dikenali.
+                  </p>
+                  <div id="excel-dropzone" class="dropzone">
+                    <input id="excel-file-input" type="file" accept=".xlsx,.xls,.csv" aria-label="Pilih file Excel untuk diimpor" />
+                    <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#4338ca" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="12" y1="18" x2="12" y2="12"/><polyline points="9 15 12 12 15 15"/></svg>
+                    <div class="dropzone-title">Klik untuk pilih file atau seret file Excel ke sini</div>
+                    <p class="dropzone-sub">Mendukung format .xlsx, .xls, dan .csv</p>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Pratinjau Hasil Impor -->
+              <div id="import-preview-box" class="import-preview-box">
+                <div class="toolbar" style="margin-bottom:12px;">
+                  <div>
+                    <h3 style="margin:0;font-size:1rem;">Pratinjau Data Excel Siap Impor</h3>
+                    <p id="import-summary-text" style="margin:4px 0 0;font-size:0.84rem;color:var(--text-secondary);"></p>
+                  </div>
+                  <div class="btn-row">
+                    <button id="cancel-import-btn" type="button" class="btn btn-outline btn-sm">Batal</button>
+                    <button id="confirm-import-merge-btn" type="button" class="btn btn-secondary btn-sm">Gabungkan (Update NIS Sama)</button>
+                    <button id="confirm-import-replace-btn" type="button" class="btn btn-success btn-sm">Ganti Seluruh Data</button>
+                  </div>
+                </div>
+                <div class="table-wrap" style="max-height:300px;overflow-y:auto;">
+                  <table>
+                    <thead id="import-preview-head"></thead>
+                    <tbody id="import-preview-body"></tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+
+            <!-- SUB-TAB 3: MAPEL & PENGATURAN -->
+            <div id="panel-settings" class="tab-panel">
+              <div class="two-col-grid">
+                <!-- Kelola Mata Pelajaran -->
+                <div class="panel-box">
+                  <h3>Mata Pelajaran TKA yang Diujikan</h3>
+                  <p>Atur daftar mata pelajaran TKA. Perubahan di sini otomatis memperbarui form input nilai dan kolom Template Excel.</p>
+
+                  <div id="subjects-chip-list" class="col-chips"></div>
+
+                  <form id="add-subject-form" style="display:flex;gap:8px;margin-top:10px;">
+                    <input id="new-subject-input" class="form-input" type="text" placeholder="Tambah mapel baru (misal: IPAS)" required />
+                    <button type="submit" class="btn btn-primary btn-sm" style="flex-shrink:0;">+ Tambah</button>
+                  </form>
+
+                  <div class="form-hint" style="margin-top:10px;">Tambah cepat mata pelajaran populer MI:</div>
+                  <div class="quick-add-row" id="quick-subject-chips">
+                    <button type="button" class="quick-chip" data-subject="IPAS">+ IPAS</button>
+                    <button type="button" class="quick-chip" data-subject="Bahasa Inggris">+ Bahasa Inggris</button>
+                    <button type="button" class="quick-chip" data-subject="PAI / ISMUBA">+ PAI / ISMUBA</button>
+                    <button type="button" class="quick-chip" data-subject="Pendidikan Pancasila">+ Pendidikan Pancasila</button>
+                    <button type="button" class="quick-chip" data-subject="Bahasa Arab">+ Bahasa Arab</button>
+                  </div>
+                </div>
+
+                <!-- Identitas Sekolah & Penandatangan -->
+                <div class="panel-box">
+                  <h3>Pengaturan Portal &amp; Cetak Hasil</h3>
+                  <p>Sesuaikan tahun pelajaran dan nama penandatangan pada kartu hasil TKA siswa.</p>
+                  <form id="school-settings-form">
+                    <div class="form-group">
+                      <label class="form-label" for="set-academic-year">Tahun Pelajaran</label>
+                      <input id="set-academic-year" class="form-input" type="text" placeholder="2026/2027" required />
+                    </div>
+                    <div class="form-group">
+                      <label class="form-label" for="set-teacher-sign">Nama Pengirim Ucapan / Wali Kelas</label>
+                      <input id="set-teacher-sign" class="form-input" type="text" placeholder="Dewan Guru MI Muhammadiyah Basin" required />
+                    </div>
+                    <div class="form-group">
+                      <label class="form-label" for="set-headmaster">Nama Kepala Madrasah (untuk Cetak PDF)</label>
+                      <input id="set-headmaster" class="form-input" type="text" placeholder="Kepala MI Muhammadiyah Basin" required />
+                    </div>
+                    <button type="submit" class="btn btn-primary btn-sm">Simpan Pengaturan</button>
+                  </form>
+                </div>
+
+                <!-- Ubah Akun Guru -->
+                <div class="panel-box">
+                  <h3>Keamanan Akun Guru</h3>
+                  <p>Ubah username dan password untuk masuk ke Panel Guru. Password disimpan dalam bentuk hash SHA-256.</p>
+                  <div id="creds-alert" class="alert" role="alert"></div>
+                  <form id="teacher-creds-form">
+                    <div class="form-group">
+                      <label class="form-label" for="cred-new-username">Username Baru</label>
+                      <input id="cred-new-username" class="form-input" type="text" required />
+                    </div>
+                    <div class="form-group">
+                      <label class="form-label" for="cred-current-password">Password Saat Ini</label>
+                      <input id="cred-current-password" class="form-input" type="password" required />
+                    </div>
+                    <div class="form-group">
+                      <label class="form-label" for="cred-new-password">Password Baru (minimal 6 karakter)</label>
+                      <input id="cred-new-password" class="form-input" type="password" minlength="6" required />
+                    </div>
+                    <button type="submit" class="btn btn-secondary btn-sm">Perbarui Akun Guru</button>
+                  </form>
+                </div>
+
+                <!-- Manajemen Data -->
+                <div class="panel-box">
+                  <h3>Manajemen Data Portal</h3>
+                  <p>Gunakan tombol di bawah apabila ingin mengosongkan seluruh data siswa atau mengembalikan data contoh.</p>
+                  <div class="btn-row">
+                    <button id="clear-all-students-btn" type="button" class="btn btn-danger btn-sm">Hapus Semua Data Siswa</button>
+                    <button id="reset-demo-data-btn" type="button" class="btn btn-outline btn-sm">Muat Ulang Data Contoh</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- SUB-TAB 4: HUBUNGKAN GITHUB -->
+            <div id="panel-github" class="tab-panel">
+              <div class="two-col-grid">
+                <div class="panel-box">
+                  <h3>Konfigurasi Koneksi GitHub</h3>
+                  <p>
+                    Hubungkan portal ini ke repositori GitHub agar data nilai yang Bapak/Ibu guru simpan langsung tersinkron ke file <span class="mono">data-tka.json</span> dan dapat diakses oleh seluruh siswa melalui GitHub Pages.
+                  </p>
+                  <div id="github-alert" class="alert" role="alert"></div>
+
+                  <form id="github-config-form">
+                    <div class="form-grid-2">
+                      <div class="form-group">
+                        <label class="form-label" for="gh-owner">Username GitHub</label>
+                        <input id="gh-owner" class="form-input" type="text" placeholder="misal: mimbasin" />
+                      </div>
+                      <div class="form-group">
+                        <label class="form-label" for="gh-repo">Nama Repository</label>
+                        <input id="gh-repo" class="form-input" type="text" placeholder="portal-tka-mim-basin" />
+                      </div>
+                    </div>
+
+                    <div class="form-grid-2">
+                      <div class="form-group">
+                        <label class="form-label" for="gh-branch">Branch</label>
+                        <input id="gh-branch" class="form-input" type="text" value="main" />
+                      </div>
+                      <div class="form-group">
+                        <label class="form-label" for="gh-path">Path File Data</label>
+                        <input id="gh-path" class="form-input" type="text" value="data-tka.json" />
+                      </div>
+                    </div>
+
+                    <div class="form-group">
+                      <label class="form-label" for="gh-token">GitHub Personal Access Token (Opsional untuk Push Langsung)</label>
+                      <input id="gh-token" class="form-input" type="password" placeholder="github_pat_... (hanya tersimpan di browser guru ini)" autocomplete="off" />
+                      <p class="form-hint">Token hanya disimpan di browser guru ini dan tidak pernah ikut terunggah ke GitHub. Buat token Fine-Grained dengan izin <strong>Contents: Read and write</strong>.</p>
+                    </div>
+
+                    <div class="btn-row">
+                      <button id="save-gh-config-btn" type="submit" class="btn btn-outline btn-sm">Simpan Konfigurasi</button>
+                      <button id="test-gh-btn" type="button" class="btn btn-secondary btn-sm">Tes Koneksi</button>
+                      <button id="push-gh-btn" type="button" class="btn btn-primary btn-sm">Kirim Data ke GitHub</button>
+                      <button id="pull-gh-btn" type="button" class="btn btn-outline btn-sm">Tarik dari GitHub</button>
+                    </div>
+                  </form>
+                </div>
+
+                <div class="panel-box">
+                  <h3>Cara Hosting di GitHub Pages (Gratis)</h3>
+                  <p>
+                    Portal ini juga dapat diperbarui secara <strong>manual tanpa token</strong> dengan mengunduh file <span class="mono">data-tka.json</span> lalu mengunggahnya ke repositori GitHub.
+                  </p>
+                  <div class="btn-row" style="margin-bottom:16px;">
+                    <button id="download-json-btn" type="button" class="btn btn-success btn-sm">
+                      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                      Unduh data-tka.json (Unggah Manual)
+                    </button>
+                  </div>
+
+                  <ol class="steps-list">
+                    <li>Buat repositori publik baru di GitHub (contoh: <strong>portal-tka-mim-basin</strong>).</li>
+                    <li>Unggah file <strong>index.html</strong> dan <strong>data-tka.json</strong> ke repositori tersebut.</li>
+                    <li>Buka menu <strong>Settings → Pages</strong> di GitHub, pilih Source <strong>Deploy from a branch</strong>, branch <strong>main</strong>, folder <strong>/ (root)</strong>, lalu klik <strong>Save</strong>.</li>
+                    <li>Bagikan alamat website (contoh: <span class="mono">https://username.github.io/portal-tka-mim-basin/</span>) kepada siswa dan wali murid.</li>
+                    <li>Setiap kali Bapak/Ibu guru mengubah atau mengimpor nilai Excel, klik <strong>Kirim Data ke GitHub</strong> (atau unggah ulang file <span class="mono">data-tka.json</span>).</li>
+                  </ol>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <strong>PORTAL TKA MI MUHAMMADIYAH BASIN</strong> • Madrasah Ibtidaiyah Muhammadiyah Basin (Terakreditasi A)
+    </footer>
+  </div>
+
+  <!-- ==================== MODAL TAMBAH / EDIT SISWA ==================== -->
+  <div id="student-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="student-modal-title">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h2 id="student-modal-title">Tambah Data Siswa</h2>
+        <button id="close-student-modal-btn" class="modal-close" type="button" aria-label="Tutup jendela">&times;</button>
+      </div>
+      <form id="student-form">
+        <div class="modal-body">
+          <div id="student-form-alert" class="alert alert-error" role="alert"></div>
+          <input type="hidden" id="edit-original-nis" />
+
+          <div class="form-grid-2">
+            <div class="form-group">
+              <label class="form-label" for="input-nis">NIS Siswa *</label>
+              <input id="input-nis" class="form-input" type="text" placeholder="Contoh: 2026004" required />
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="input-kelas">Kelas *</label>
+              <input id="input-kelas" class="form-input" list="kelas-datalist" type="text" placeholder="Contoh: VI A" required />
+              <datalist id="kelas-datalist">
+                <option value="VI A"></option>
+                <option value="VI B"></option>
+                <option value="VI C"></option>
+                <option value="V A"></option>
+                <option value="V B"></option>
+              </datalist>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="input-nama">Nama Lengkap Siswa *</label>
+            <input id="input-nama" class="form-input" type="text" placeholder="Nama lengkap sesuai data sekolah" required />
+          </div>
+
+          <div style="display:flex;align-items:center;justify-content:space-between;margin:18px 0 10px;flex-wrap:wrap;gap:8px;">
+            <span class="form-label" style="margin:0;">Nilai TKA per Mata Pelajaran (0 – 100)</span>
+            <span id="modal-live-avg" class="live-avg-pill">Rata-Rata: 0.0</span>
+          </div>
+          <div id="modal-scores-grid" class="form-grid-2"></div>
+
+          <div class="form-group" style="margin-top:16px;">
+            <label class="form-label" for="input-ucapan">Ucapan Selamat &amp; Motivasi untuk Siswa</label>
+            <textarea id="input-ucapan" class="form-textarea" placeholder="Tuliskan ucapan selamat dan kata-kata motivasi untuk menyemangati siswa..."></textarea>
+            <div class="quick-add-row">
+              <button type="button" class="quick-chip msg-preset" data-msg="Alhamdulillah, selamat atas capaian luar biasa dalam TKA! Terus pertahankan semangat belajar, tetap rendah hati, dan jadilah generasi Muhammadiyah yang berilmu serta berakhlak mulia.">Preset: Prestasi Istimewa</button>
+              <button type="button" class="quick-chip msg-preset" data-msg="Selamat atas hasil baik yang telah diraih pada TKA! Setiap usaha dan doa tidak pernah sia-sia. Terus asah kemampuanmu untuk meraih cita-cita di jenjang berikutnya.">Preset: Capaian Baik</button>
+              <button type="button" class="quick-chip msg-preset" data-msg="Terima kasih sudah berusaha mengikuti TKA dengan jujur dan sungguh-sungguh! Jangan pernah berhenti belajar, karena kesuksesan milik anak-anak yang tekun dan pantang menyerah.">Preset: Semangat Belajar</button>
+            </div>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button id="cancel-student-modal-btn" type="button" class="btn btn-outline btn-sm">Batal</button>
+          <button id="save-student-btn" type="submit" class="btn btn-primary btn-sm">Simpan Data Siswa</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- TOAST NOTIFICATIONS -->
+  <div id="toast-stack" class="toast-stack" aria-live="polite"></div>
+
+  <script>
+    (() => {
+      'use strict';
+
+      const SCHOOL_LOGO_DATA_URI = "data:image/webp;base64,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";
+      (function applyEmbeddedLogo() {
+        const fav = document.getElementById('app-favicon');
+        if (fav) fav.href = SCHOOL_LOGO_DATA_URI;
+        document.querySelectorAll('img[data-school-logo="1"]').forEach(img => {
+          img.src = SCHOOL_LOGO_DATA_URI;
+        });
+      })();
+
+      /* =========================================================================
+       * KONFIGURASI AWAL PORTAL TKA MI MUHAMMADIYAH BASIN
+       * Jika di-hosting di GitHub Pages, portal otomatis membaca ./data-tka.json
+       * Bapak/Ibu juga dapat mengisi owner & repo di sini jika ingin permanen.
+       * ========================================================================= */
+      const PORTAL_DEFAULTS = {
+        github: {
+          owner: '',
+          repo: '',
+          branch: 'main',
+          path: 'data-tka.json'
+        },
+        teacherAuth: {
+          username: 'guru',
+          // SHA-256 dari "mimbasin2026"
+          passwordHash: '8eda58936fafa322b714d4486b71e66c1157eec549797d2756ee826fb050f19d'
+        },
+        settings: {
+          academicYear: '2026/2027',
+          teacherSign: 'Dewan Guru MI Muhammadiyah Basin',
+          headmaster: 'Kepala MI Muhammadiyah Basin'
+        },
+        subjects: ['Bahasa Indonesia', 'Matematika'],
+        sampleStudents: [
+          {
+            nis: '2026001',
+            nama: 'Ahmad Fauzan Pratama',
+            kelas: 'VI A',
+            scores: { 'Bahasa Indonesia': 92, 'Matematika': 88 },
+            ucapan: 'Alhamdulillah, selamat atas capaian luar biasa dalam TKA! Terus pertahankan semangat belajar, rendah hati, dan jadilah generasi Muhammadiyah yang berilmu serta berakhlak mulia.',
+            isSample: true
+          },
+          {
+            nis: '2026002',
+            nama: 'Aisyah Putri Ramadhani',
+            kelas: 'VI A',
+            scores: { 'Bahasa Indonesia': 95, 'Matematika': 94 },
+            ucapan: 'MasyaAllah, prestasi yang sangat membanggakan! Semoga ilmu yang diraih membawa keberkahan dan menjadi langkah awal menuju cita-cita mulia di jenjang berikutnya.',
+            isSample: true
+          },
+          {
+            nis: '2026003',
+            nama: 'Muhammad Rayhan Hakim',
+            kelas: 'VI B',
+            scores: { 'Bahasa Indonesia': 84, 'Matematika': 79 },
+            ucapan: 'Selamat atas hasil baik yang telah diraih! Setiap usaha keras tidak pernah sia-sia. Terus asah kemampuan literasi dan numerasimu agar semakin gemilang di masa depan.',
+            isSample: true
+          }
+        ]
+      };
+
+      const STORAGE_DATA_KEY = 'mim_basin_tka_portal_data_v1';
+      const STORAGE_GH_KEY = 'mim_basin_tka_github_cfg_v1';
+      const STORAGE_DIRTY_KEY = 'mim_basin_tka_dirty_v1';
+
+      /* =========================================================================
+       * PURE-JS SHA-256 (Bekerja di HTTPS, Localhost, maupun file:// offline)
+       * ========================================================================= */
+      function sha256Hex(str) {
+        const bytes = new TextEncoder().encode(str);
+        const K = new Uint32Array([
+          0x428a2f98,0x71374491,0xb5c0fbcf,0xe9b5dba5,0x3956c25b,0x59f111f1,0x923f82a4,0xab1c5ed5,
+          0xd807aa98,0x12835b01,0x243185be,0x550c7dc3,0x72be5d74,0x80deb1fe,0x9bdc06a7,0xc19bf174,
+          0xe49b69c1,0xefbe4786,0x0fc19dc6,0x240ca1cc,0x2de92c6f,0x4a7484aa,0x5cb0a9dc,0x76f988da,
+          0x983e5152,0xa831c66d,0xb00327c8,0xbf597fc7,0xc6e00bf3,0xd5a79147,0x06ca6351,0x14292967,
+          0x27b70a85,0x2e1b2138,0x4d2c6dfc,0x53380d13,0x650a7354,0x766a0abb,0x81c2c92e,0x92722c85,
+          0xa2bfe8a1,0xa81a664b,0xc24b8b70,0xc76c51a3,0xd192e819,0xd6990624,0xf40e3585,0x106aa070,
+          0x19a4c116,0x1e376c08,0x2748774c,0x34b0bcb5,0x391c0cb3,0x4ed8aa4a,0x5b9cca4f,0x682e6ff3,
+          0x748f82ee,0x78a5636f,0x84c87814,0x8cc70208,0x90befffa,0xa4506ceb,0xbef9a3f7,0xc67178f2
+        ]);
+        const H = new Uint32Array([
+          0x6a09e667,0xbb67ae85,0x3c6ef372,0xa54ff53a,
+          0x510e527f,0x9b05688c,0x1f83d9ab,0x5be0cd19
+        ]);
+        const bitLen = bytes.length * 8;
+        const paddedLen = Math.ceil((bytes.length + 9) / 64) * 64;
+        const padded = new Uint8Array(paddedLen);
+        padded.set(bytes);
+        padded[bytes.length] = 0x80;
+        const view = new DataView(padded.buffer);
+        view.setUint32(paddedLen - 8, Math.floor(bitLen / 0x100000000), false);
+        view.setUint32(paddedLen - 4, bitLen >>> 0, false);
+
+        const W = new Uint32Array(64);
+        const rotr = (x, n) => (x >>> n) | (x << (32 - n));
+
+        for (let offset = 0; offset < paddedLen; offset += 64) {
+          for (let i = 0; i < 16; i++) W[i] = view.getUint32(offset + i * 4, false);
+          for (let i = 16; i < 64; i++) {
+            const s0 = rotr(W[i - 15], 7) ^ rotr(W[i - 15], 18) ^ (W[i - 15] >>> 3);
+            const s1 = rotr(W[i - 2], 17) ^ rotr(W[i - 2], 19) ^ (W[i - 2] >>> 10);
+            W[i] = (W[i - 16] + s0 + W[i - 7] + s1) >>> 0;
+          }
+          let [a, b, c, d, e, f, g, h] = H;
+          for (let i = 0; i < 64; i++) {
+            const S1 = rotr(e, 6) ^ rotr(e, 11) ^ rotr(e, 25);
+            const ch = (e & f) ^ (~e & g);
+            const t1 = (h + S1 + ch + K[i] + W[i]) >>> 0;
+            const S0 = rotr(a, 2) ^ rotr(a, 13) ^ rotr(a, 22);
+            const maj = (a & b) ^ (a & c) ^ (b & c);
+            const t2 = (S0 + maj) >>> 0;
+            h = g; g = f; f = e; e = (d + t1) >>> 0;
+            d = c; c = b; b = a; a = (t1 + t2) >>> 0;
+          }
+          H[0] = (H[0] + a) >>> 0; H[1] = (H[1] + b) >>> 0;
+          H[2] = (H[2] + c) >>> 0; H[3] = (H[3] + d) >>> 0;
+          H[4] = (H[4] + e) >>> 0; H[5] = (H[5] + f) >>> 0;
+          H[6] = (H[6] + g) >>> 0; H[7] = (H[7] + h) >>> 0;
+        }
+        return Array.from(H).map(x => x.toString(16).padStart(8, '0')).join('');
+      }
+
+      /* =========================================================================
+       * STATE APLIKASI
+       * ========================================================================= */
+      let state = {
+        subjects: [...PORTAL_DEFAULTS.subjects],
+        students: structuredClone(PORTAL_DEFAULTS.sampleStudents),
+        settings: { ...PORTAL_DEFAULTS.settings },
+        teacherAuth: { ...PORTAL_DEFAULTS.teacherAuth },
+        updatedAt: new Date().toISOString()
+      };
+
+      let ghConfig = detectInitialGithubConfig();
+      let isDirty = false;
+      let currentSession = null; // { role: 'student'|'teacher', student?, previewFromTeacher?: boolean }
+      let pendingImport = null;  // { students: [], newSubjects: [], skipped: 0 }
+
+      /* =========================================================================
+       * UTILITAS
+       * ========================================================================= */
+      const $ = (id) => document.getElementById(id);
+
+      function escapeHtml(str) {
+        return String(str ?? '')
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+
+      function normalizeText(str) {
+        return String(str ?? '').trim().replace(/\s+/g, ' ').toLowerCase();
+      }
+
+      function normalizeNis(nis) {
+        return String(nis ?? '').trim().replace(/\s+/g, '');
+      }
+
+      function parseScore(val) {
+        if (val === null || val === undefined || val === '') return null;
+        const cleaned = String(val).trim().replace(',', '.');
+        const num = Number(cleaned);
+        if (!Number.isFinite(num)) return null;
+        return Math.max(0, Math.min(100, Math.round(num * 100) / 100));
+      }
+
+      function formatScore(num) {
+        if (num === null || num === undefined || Number.isNaN(Number(num))) return '-';
+        const n = Number(num);
+        return Number.isInteger(n) ? String(n) : n.toFixed(1);
+      }
+
+      function calcStudentStats(student, subjects = state.subjects) {
+        const vals = subjects
+          .map(subj => parseScore(student.scores?.[subj]))
+          .filter(v => v !== null);
+        const total = vals.reduce((acc, v) => acc + v, 0);
+        const avg = vals.length ? total / vals.length : 0;
+        return {
+          total: Math.round(total * 100) / 100,
+          avg: Math.round(avg * 100) / 100,
+          count: vals.length
+        };
+      }
+
+      function getPredikat(score) {
+        if (score >= 90) return { label: 'Istimewa', cls: 'badge-istimewa' };
+        if (score >= 75) return { label: 'Baik', cls: 'badge-baik' };
+        if (score >= 60) return { label: 'Memadai', cls: 'badge-memadai' };
+        return { label: 'Perlu Pendampingan', cls: 'badge-bimbingan' };
+      }
+
+      function showToast(message, type = 'default') {
+        const stack = $('toast-stack');
+        const el = document.createElement('div');
+        el.className = `toast ${type}`;
+        el.textContent = message;
+        stack.appendChild(el);
+        setTimeout(() => {
+          el.style.opacity = '0';
+          el.style.transform = 'translateY(8px)';
+          el.style.transition = 'all 0.25s ease';
+          setTimeout(() => el.remove(), 260);
+        }, 3600);
+      }
+
+      function showAlert(id, message, type = 'error') {
+        const el = $(id);
+        if (!el) return;
+        if (!message) {
+          el.className = 'alert';
+          el.textContent = '';
+          return;
+        }
+        el.className = `alert alert-${type} show`;
+        el.textContent = message;
+      }
+
+      function utf8ToBase64(str) {
+        const bytes = new TextEncoder().encode(str);
+        let binary = '';
+        for (let i = 0; i < bytes.length; i++) binary += String.fromCharCode(bytes[i]);
+        return btoa(binary);
+      }
+
+      function detectInitialGithubConfig() {
+        let saved = {};
+        try {
+          saved = JSON.parse(localStorage.getItem(STORAGE_GH_KEY) || '{}');
+        } catch (_) {}
+
+        let detectedOwner = '';
+        let detectedRepo = '';
+        if (location.hostname.endsWith('.github.io')) {
+          detectedOwner = location.hostname.replace('.github.io', '');
+          const segs = location.pathname.split('/').filter(Boolean);
+          detectedRepo = segs[0] || `${detectedOwner}.github.io`;
+        }
+
+        return {
+          owner: saved.owner || PORTAL_DEFAULTS.github.owner || detectedOwner,
+          repo: saved.repo || PORTAL_DEFAULTS.github.repo || detectedRepo,
+          branch: saved.branch || PORTAL_DEFAULTS.github.branch || 'main',
+          path: saved.path || PORTAL_DEFAULTS.github.path || 'data-tka.json',
+          token: saved.token || ''
+        };
+      }
+
+      /* =========================================================================
+       * PENYIMPANAN LOKAL & SINKRONISASI DATA GITHUB
+       * ========================================================================= */
+      function serializePortalData() {
+        return {
+          portal: 'PORTAL TKA MI MUHAMMADIYAH BASIN',
+          version: 1,
+          updatedAt: new Date().toISOString(),
+          subjects: state.subjects,
+          settings: state.settings,
+          teacherAuth: state.teacherAuth,
+          students: state.students
+        };
+      }
+
+      function applyLoadedPayload(payload) {
+        if (!payload || typeof payload !== 'object') return false;
+        if (Array.isArray(payload.subjects) && payload.subjects.length) {
+          state.subjects = payload.subjects.map(s => String(s).trim()).filter(Boolean);
+        }
+        if (Array.isArray(payload.students)) {
+          state.students = payload.students.map(st => ({
+            nis: normalizeNis(st.nis),
+            nama: String(st.nama || '').trim(),
+            kelas: String(st.kelas || '').trim(),
+            scores: st.scores && typeof st.scores === 'object' ? st.scores : {},
+            ucapan: String(st.ucapan || '').trim(),
+            isSample: Boolean(st.isSample)
+          })).filter(st => st.nis && st.nama);
+        }
+        if (payload.settings && typeof payload.settings === 'object') {
+          state.settings = { ...PORTAL_DEFAULTS.settings, ...payload.settings };
+        }
+        if (payload.teacherAuth && payload.teacherAuth.username && payload.teacherAuth.passwordHash) {
+          state.teacherAuth = {
+            username: String(payload.teacherAuth.username).trim(),
+            passwordHash: String(payload.teacherAuth.passwordHash).trim()
+          };
+        }
+        if (payload.updatedAt) state.updatedAt = payload.updatedAt;
+        return true;
+      }
+
+      function saveLocalState(markDirty = true) {
+        state.updatedAt = new Date().toISOString();
+        try {
+          localStorage.setItem(STORAGE_DATA_KEY, JSON.stringify(serializePortalData()));
+          if (markDirty) {
+            isDirty = true;
+            localStorage.setItem(STORAGE_DIRTY_KEY, '1');
+          }
+        } catch (err) {
+          console.warn('Gagal menyimpan ke localStorage:', err);
+        }
+        updateSyncBadge();
+        updateDemoHintVisibility();
+      }
+
+      function clearDirtyFlag() {
+        isDirty = false;
+        try {
+          localStorage.removeItem(STORAGE_DIRTY_KEY);
+        } catch (_) {}
+        updateSyncBadge();
+      }
+
+      function loadLocalState() {
+        try {
+          const raw = localStorage.getItem(STORAGE_DATA_KEY);
+          isDirty = localStorage.getItem(STORAGE_DIRTY_KEY) === '1';
+          if (raw) {
+            const parsed = JSON.parse(raw);
+            applyLoadedPayload(parsed);
+            return true;
+          }
+        } catch (_) {}
+        return false;
+      }
+
+      let remoteDataLoaded = false;
+
+      function updateSyncBadge(customText = null, pending = null) {
+        const dot = $('sync-status-dot');
+        const text = $('sync-status-text');
+        const unsyncedBanner = $('unsynced-banner');
+        const showPending = pending !== null ? pending : isDirty;
+
+        dot.classList.toggle('pending', showPending);
+        if (customText) {
+          text.textContent = customText;
+        } else if (isDirty) {
+          text.textContent = 'Perubahan Lokal Belum Disinkronkan';
+        } else if (ghConfig.owner && ghConfig.repo) {
+          text.textContent = `Terhubung GitHub (${ghConfig.repo})`;
+        } else if (remoteDataLoaded) {
+          text.textContent = 'Data Portal Aktif';
+        } else {
+          text.textContent = 'Portal Siap Digunakan';
+        }
+
+        if (unsyncedBanner) {
+          unsyncedBanner.classList.toggle('show', isDirty);
+        }
+      }
+
+      function updateDemoHintVisibility() {
+        const hasSample = state.students.some(s => s.isSample && s.nis === '2026001');
+        const hint = $('demo-student-hint');
+        if (hint) hint.style.display = hasSample ? 'flex' : 'none';
+      }
+
+      async function fetchRemoteData(forceOverwrite = false) {
+        const urls = [];
+        if (ghConfig.owner && ghConfig.repo) {
+          urls.push(`https://raw.githubusercontent.com/${encodeURIComponent(ghConfig.owner)}/${encodeURIComponent(ghConfig.repo)}/${encodeURIComponent(ghConfig.branch || 'main')}/${ghConfig.path || 'data-tka.json'}?t=${Date.now()}`);
+        }
+        if (location.protocol === 'http:' || location.protocol === 'https:') {
+          urls.push(`./${ghConfig.path || 'data-tka.json'}?t=${Date.now()}`);
+        }
+
+        for (const url of urls) {
+          try {
+            const res = await fetch(url, { cache: 'no-store' });
+            if (!res.ok) continue;
+            const json = await res.json();
+            if (!json || !Array.isArray(json.students)) continue;
+
+            remoteDataLoaded = true;
+            // Jangan timpa draf guru lokal kecuali diminta (forceOverwrite)
+            if (isDirty && !forceOverwrite) {
+              updateSyncBadge();
+              return { loaded: false, skippedDirty: true };
+            }
+
+            applyLoadedPayload(json);
+            saveLocalState(false);
+            clearDirtyFlag();
+            updateSyncBadge(ghConfig.repo ? `Data GitHub Aktif (${ghConfig.repo})` : 'Data Portal Aktif', false);
+            return { loaded: true, url };
+          } catch (_) {
+            // lanjut ke sumber berikutnya
+          }
+        }
+        updateSyncBadge();
+        return { loaded: false };
+      }
+
+      /* =========================================================================
+       * NAVIGASI VIEW & AUTENTIKASI
+       * ========================================================================= */
+      function showView(viewId) {
+        document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
+        $(viewId).classList.add('active');
+
+        const userChip = $('active-user-chip');
+        const userLabel = $('active-user-label');
+        const logoutBtn = $('topbar-logout-btn');
+
+        if (!currentSession) {
+          userChip.style.display = 'none';
+          logoutBtn.style.display = 'none';
+        } else if (currentSession.role === 'teacher' && !currentSession.previewFromTeacher) {
+          userLabel.textContent = `Guru: ${state.teacherAuth.username}`;
+          userChip.style.display = 'inline-flex';
+          logoutBtn.style.display = 'inline-flex';
+        } else if (currentSession.student) {
+          userLabel.textContent = currentSession.previewFromTeacher
+            ? `Pratinjau: ${currentSession.student.nama}`
+            : `Siswa: ${currentSession.student.nama}`;
+          userChip.style.display = 'inline-flex';
+          logoutBtn.style.display = 'inline-flex';
+        }
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+
+      function switchAuthTab(role) {
+        const isSiswa = role === 'siswa';
+        $('tab-btn-siswa').classList.toggle('active', isSiswa);
+        $('tab-btn-siswa').setAttribute('aria-selected', String(isSiswa));
+        $('tab-btn-guru').classList.toggle('active', !isSiswa);
+        $('tab-btn-guru').setAttribute('aria-selected', String(!isSiswa));
+        $('form-siswa-panel').style.display = isSiswa ? 'block' : 'none';
+        $('form-guru-panel').style.display = isSiswa ? 'none' : 'block';
+        showAlert('student-login-alert', '');
+        showAlert('teacher-login-alert', '');
+      }
+
+      function logout() {
+        currentSession = null;
+        $('student-nis').value = '';
+        $('student-name').value = '';
+        $('teacher-password').value = '';
+        showAlert('student-login-alert', '');
+        showAlert('teacher-login-alert', '');
+        showView('view-auth');
+      }
+
+      /* =========================================================================
+       * TAMPILAN HASIL TKA SISWA
+       * ========================================================================= */
+      function renderStudentResult(student, isPreview = false) {
+        currentSession = { role: isPreview ? 'teacher' : 'student', student, previewFromTeacher: isPreview };
+        $('student-preview-banner').classList.toggle('show', isPreview);
+
+        $('res-academic-year').textContent = `Tahun Pelajaran ${state.settings.academicYear} • Terakreditasi A`;
+        $('res-student-name').textContent = student.nama;
+        $('res-student-nis').textContent = student.nis;
+        $('res-student-kelas').textContent = student.kelas || '-';
+
+        // Kumpulkan semua mapel aktif + mapel yang ada di nilai siswa
+        const activeSubjects = [...state.subjects];
+        Object.keys(student.scores || {}).forEach(k => {
+          if (!activeSubjects.includes(k) && parseScore(student.scores[k]) !== null) {
+            activeSubjects.push(k);
+          }
+        });
+
+        const stats = calcStudentStats(student, activeSubjects);
+        const avgPred = getPredikat(stats.avg);
+
+        $('res-student-avg').textContent = stats.avg.toFixed(1);
+        $('res-student-predikat').textContent = avgPred.label;
+        $('res-total-score').textContent = formatScore(stats.total);
+        $('res-subject-count').textContent = String(stats.count);
+        $('res-avg-inline').textContent = stats.avg.toFixed(1);
+
+        const list = $('res-scores-list');
+        list.innerHTML = '';
+
+        activeSubjects.forEach((subj, idx) => {
+          const val = parseScore(student.scores?.[subj]);
+          const pred = val !== null ? getPredikat(val) : { label: 'Belum Dinilai', cls: 'badge-memadai' };
+          const pct = val !== null ? Math.max(0, Math.min(100, val)) : 0;
+
+          const row = document.createElement('div');
+          row.className = 'score-item';
+          row.innerHTML = `
+            <div class="score-subject">${idx + 1}. ${escapeHtml(subj)}</div>
+            <div class="score-right">
+              <span class="badge ${pred.cls}">${escapeHtml(pred.label)}</span>
+              <span class="score-num">${val !== null ? formatScore(val) : '-'}</span>
+            </div>
+            <div class="score-bar-track">
+              <div class="score-bar-fill" data-width="${pct}%"></div>
+            </div>
+          `;
+          list.appendChild(row);
+        });
+
+        const msg = student.ucapan && student.ucapan.trim()
+          ? student.ucapan.trim()
+          : 'Selamat atas usaha dan kerja keras yang telah dilakukan dalam Tes Kemampuan Akademik (TKA). Tetap semangat belajar dan terus raih prestasi terbaik!';
+        $('res-motivation-text').textContent = msg;
+        $('res-motivation-sign').textContent = `— ${state.settings.teacherSign}`;
+
+        // Data cetak
+        const todayStr = new Intl.DateTimeFormat('id-ID', {
+          day: 'numeric', month: 'long', year: 'numeric'
+        }).format(new Date());
+        $('print-date').textContent = `Basin, ${todayStr}`;
+        $('print-headmaster').textContent = state.settings.headmaster;
+        $('print-teacher-sign').textContent = state.settings.teacherSign;
+
+        showView('view-student');
+
+        // Animasikan progress bar
+        requestAnimationFrame(() => {
+          setTimeout(() => {
+            list.querySelectorAll('.score-bar-fill').forEach(bar => {
+              bar.style.width = bar.dataset.width;
+            });
+          }, 60);
+        });
+
+        // Selebrasi halus saat siswa membuka hasil nilai
+        if (!isPreview && stats.avg >= 60) {
+          launchGentleConfetti();
+        }
+      }
+
+      function launchGentleConfetti() {
+        const canvas = $('confetti-canvas');
+        const ctx = canvas.getContext('2d');
+        if (!ctx) return;
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+        const colors = ['#6366f1', '#3b82f6', '#a855f7', '#facc15', '#34d399'];
+        const pieces = Array.from({ length: 54 }, () => ({
+          x: Math.random() * canvas.width,
+          y: -20 - Math.random() * 140,
+          w: 7 + Math.random() * 5,
+          h: 4 + Math.random() * 4,
+          vx: (Math.random() - 0.5) * 2.4,
+          vy: 2.2 + Math.random() * 3.2,
+          rot: Math.random() * Math.PI * 2,
+          vrot: (Math.random() - 0.5) * 0.16,
+          color: colors[Math.floor(Math.random() * colors.length)],
+          alpha: 1
+        }));
+
+        let frames = 0;
+        function tick() {
+          frames++;
+          ctx.clearRect(0, 0, canvas.width, canvas.height);
+          let alive = false;
+          for (const p of pieces) {
+            p.x += p.vx;
+            p.y += p.vy;
+            p.rot += p.vrot;
+            if (frames > 70) p.alpha = Math.max(0, p.alpha - 0.025);
+            if (p.alpha > 0 && p.y < canvas.height + 30) {
+              alive = true;
+              ctx.save();
+              ctx.globalAlpha = p.alpha;
+              ctx.translate(p.x, p.y);
+              ctx.rotate(p.rot);
+              ctx.fillStyle = p.color;
+              ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+              ctx.restore();
+            }
+          }
+          if (alive && frames < 140) {
+            requestAnimationFrame(tick);
+          } else {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+          }
+        }
+        requestAnimationFrame(tick);
+      }
+
+      /* =========================================================================
+       * PANEL GURU: RENDER STATISTIK, TABEL, MAPEL, PENGATURAN, GITHUB
+       * ========================================================================= */
+      function renderTeacherDashboard() {
+        renderStats();
+        renderClassFilter();
+        renderStudentsTable();
+        renderSubjectsPanel();
+        renderTemplateColumnsPreview();
+        populateSettingsForm();
+        populateGithubForm();
+        updateSyncBadge();
+      }
+
+      function renderStats() {
+        const total = state.students.length;
+        const classes = new Set(state.students.map(s => s.kelas).filter(Boolean));
+        let sumAvg = 0;
+        let topScore = 0;
+        let topName = '-';
+
+        state.students.forEach(s => {
+          const st = calcStudentStats(s);
+          sumAvg += st.avg;
+          if (st.avg > topScore) {
+            topScore = st.avg;
+            topName = `${s.nama} (${s.kelas || '-'})`;
+          }
+        });
+
+        const overallAvg = total ? sumAvg / total : 0;
+        $('stat-total-students').textContent = String(total);
+        $('stat-class-count').textContent = `${classes.size} kelas terdaftar`;
+        $('stat-avg-score').textContent = overallAvg.toFixed(1);
+        $('stat-top-score').textContent = total ? topScore.toFixed(1) : '0.0';
+        $('stat-top-student').textContent = total ? topName : 'Belum ada data';
+        $('stat-subject-count').textContent = String(state.subjects.length);
+        $('stat-subject-names').textContent = state.subjects.join(', ');
+      }
+
+      function renderClassFilter() {
+        const sel = $('filter-kelas-select');
+        const current = sel.value;
+        const classes = Array.from(new Set(state.students.map(s => s.kelas).filter(Boolean))).sort();
+        sel.innerHTML = '<option value="">Semua Kelas</option>' +
+          classes.map(c => `<option value="${escapeHtml(c)}">${escapeHtml(c)}</option>`).join('');
+        if (classes.includes(current)) sel.value = current;
+      }
+
+      function renderStudentsTable() {
+        const query = normalizeText($('search-student-input').value);
+        const kelasFilter = $('filter-kelas-select').value;
+
+        const filtered = state.students.filter(s => {
+          const matchKelas = !kelasFilter || s.kelas === kelasFilter;
+          const matchQuery = !query ||
+            normalizeText(s.nis).includes(query) ||
+            normalizeText(s.nama).includes(query) ||
+            normalizeText(s.kelas).includes(query);
+          return matchKelas && matchQuery;
+        });
+
+        const head = $('students-table-head');
+        head.innerHTML = `
+          <tr>
+            <th>No</th>
+            <th>NIS</th>
+            <th>Nama Lengkap Siswa</th>
+            <th>Kelas</th>
+            ${state.subjects.map(subj => `<th>${escapeHtml(subj)}</th>`).join('')}
+            <th>Rata-Rata</th>
+            <th>Ucapan &amp; Motivasi</th>
+            <th style="text-align:right;">Aksi</th>
+          </tr>
+        `;
+
+        const body = $('students-table-body');
+        const colSpan = 7 + state.subjects.length;
+
+        if (!filtered.length) {
+          body.innerHTML = `
+            <tr>
+              <td colspan="${colSpan}">
+                <div class="empty-state">
+                  <svg width="42" height="42" viewBox="0 0 24 24" fill="none" stroke="#94a3b8" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><line x1="23" y1="11" x2="17" y2="11"/></svg>
+                  <h3>${state.students.length ? 'Data siswa tidak ditemukan' : 'Belum ada data siswa'}</h3>
+                  <p>${state.students.length ? 'Coba ubah kata kunci pencarian atau filter kelas.' : 'Tambahkan siswa secara manual atau impor langsung dari file Template Excel.'}</p>
+                </div>
+              </td>
+            </tr>
+          `;
+          return;
+        }
+
+        body.innerHTML = filtered.map((s, idx) => {
+          const stats = calcStudentStats(s);
+          const pred = getPredikat(stats.avg);
+          return `
+            <tr>
+              <td class="num-cell">${idx + 1}</td>
+              <td class="num-cell"><span class="mono">${escapeHtml(s.nis)}</span></td>
+              <td><strong>${escapeHtml(s.nama)}</strong></td>
+              <td>${escapeHtml(s.kelas || '-')}</td>
+              ${state.subjects.map(subj => {
+                const val = parseScore(s.scores?.[subj]);
+                return `<td class="num-cell">${val !== null ? formatScore(val) : '-'}</td>`;
+              }).join('')}
+              <td class="num-cell">
+                <div class="avg-stack">
+                  <span>${stats.avg.toFixed(1)}</span>
+                  <span class="badge ${pred.cls}">${escapeHtml(pred.label)}</span>
+                </div>
+              </td>
+              <td><div class="msg-preview" title="${escapeHtml(s.ucapan || '')}">${escapeHtml(s.ucapan || '-')}</div></td>
+              <td style="text-align:right;">
+                <div class="row-actions">
+                  <button type="button" class="btn btn-secondary btn-icon" data-action="preview" data-nis="${escapeHtml(s.nis)}" title="Lihat Kartu Hasil Siswa">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+                  </button>
+                  <button type="button" class="btn btn-outline btn-icon" data-action="edit" data-nis="${escapeHtml(s.nis)}" title="Edit Data Siswa">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
+                  </button>
+                  <button type="button" class="btn btn-danger btn-icon" data-action="delete" data-nis="${escapeHtml(s.nis)}" title="Hapus Data Siswa">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>
+                  </button>
+                </div>
+              </td>
+            </tr>
+          `;
+        }).join('');
+      }
+
+      function renderSubjectsPanel() {
+        const container = $('subjects-chip-list');
+        container.innerHTML = state.subjects.map(subj => `
+          <span class="col-chip">
+            ${escapeHtml(subj)}
+            <button type="button" data-remove-subject="${escapeHtml(subj)}" title="Hapus mapel ${escapeHtml(subj)}" aria-label="Hapus mapel ${escapeHtml(subj)}">&times;</button>
+          </span>
+        `).join('');
+      }
+
+      function renderTemplateColumnsPreview() {
+        const cols = ['NIS', 'Nama Lengkap Siswa', 'Kelas', ...state.subjects, 'Ucapan Selamat & Motivasi'];
+        $('template-columns-preview').innerHTML = cols
+          .map(c => `<span class="col-chip">${escapeHtml(c)}</span>`)
+          .join('');
+      }
+
+      function populateSettingsForm() {
+        $('set-academic-year').value = state.settings.academicYear || '';
+        $('set-teacher-sign').value = state.settings.teacherSign || '';
+        $('set-headmaster').value = state.settings.headmaster || '';
+        $('cred-new-username').value = state.teacherAuth.username || '';
+      }
+
+      function populateGithubForm() {
+        $('gh-owner').value = ghConfig.owner || '';
+        $('gh-repo').value = ghConfig.repo || '';
+        $('gh-branch').value = ghConfig.branch || 'main';
+        $('gh-path').value = ghConfig.path || 'data-tka.json';
+        $('gh-token').value = ghConfig.token || '';
+      }
+
+      /* =========================================================================
+       * MODAL TAMBAH / EDIT SISWA
+       * ========================================================================= */
+      function openStudentModal(student = null) {
+        showAlert('student-form-alert', '');
+        const isEdit = Boolean(student);
+        $('student-modal-title').textContent = isEdit ? 'Edit Data Siswa & Nilai TKA' : 'Tambah Data Siswa Baru';
+        $('edit-original-nis').value = isEdit ? student.nis : '';
+        $('input-nis').value = isEdit ? student.nis : '';
+        $('input-kelas').value = isEdit ? (student.kelas || '') : 'VI A';
+        $('input-nama').value = isEdit ? student.nama : '';
+        $('input-ucapan').value = isEdit ? (student.ucapan || '') : '';
+
+        const grid = $('modal-scores-grid');
+        grid.innerHTML = state.subjects.map((subj, idx) => {
+          const val = isEdit && student.scores?.[subj] !== undefined ? student.scores[subj] : '';
+          return `
+            <div class="form-group" style="margin-bottom:4px;">
+              <label class="form-label" for="score-field-${idx}">${escapeHtml(subj)}</label>
+              <input id="score-field-${idx}" data-subject="${escapeHtml(subj)}" class="form-input modal-score-input" type="number" min="0" max="100" step="0.1" placeholder="0 - 100" value="${escapeHtml(val)}" required />
+            </div>
+          `;
+        }).join('');
+
+        grid.querySelectorAll('.modal-score-input').forEach(inp => {
+          inp.addEventListener('input', updateModalLiveAvg);
+        });
+        updateModalLiveAvg();
+
+        $('student-modal').classList.add('open');
+        setTimeout(() => $('input-nis').focus(), 50);
+      }
+
+      function closeStudentModal() {
+        $('student-modal').classList.remove('open');
+      }
+
+      function updateModalLiveAvg() {
+        const inputs = Array.from(document.querySelectorAll('.modal-score-input'));
+        const nums = inputs.map(i => parseScore(i.value)).filter(v => v !== null);
+        const avg = nums.length ? nums.reduce((a, b) => a + b, 0) / nums.length : 0;
+        const pred = getPredikat(avg);
+        $('modal-live-avg').textContent = nums.length
+          ? `Rata-Rata: ${avg.toFixed(1)} (${pred.label})`
+          : 'Rata-Rata: 0.0';
+      }
+
+      /* =========================================================================
+       * EKSPOR TEMPLATE EXCEL, EKSPOR REKAP, & IMPOR EXCEL (.xlsx / .xls / .csv)
+       * ========================================================================= */
+      function buildExcelRows(includeActualData) {
+        const headers = ['NIS', 'Nama Lengkap Siswa', 'Kelas', ...state.subjects, 'Ucapan Selamat & Motivasi'];
+        const rows = [headers];
+
+        if (includeActualData) {
+          state.students.forEach(s => {
+            rows.push([
+              s.nis,
+              s.nama,
+              s.kelas || '',
+              ...state.subjects.map(subj => {
+                const v = parseScore(s.scores?.[subj]);
+                return v !== null ? v : '';
+              }),
+              s.ucapan || ''
+            ]);
+          });
+        } else {
+          // 2 baris contoh panduan pada template
+          rows.push([
+            '2026011',
+            'Contoh Nama Siswa 1',
+            'VI A',
+            ...state.subjects.map((_, i) => i === 0 ? 90 : 86),
+            'Alhamdulillah, selamat atas capaian TKA yang membanggakan! Tetap semangat belajar dan berakhlak mulia.'
+          ]);
+          rows.push([
+            '2026012',
+            'Contoh Nama Siswa 2',
+            'VI B',
+            ...state.subjects.map((_, i) => i === 0 ? 85 : 82),
+            'Selamat atas hasil baik dalam TKA! Terus asah kemampuanmu untuk meraih cita-cita di masa depan.'
+          ]);
+        }
+        return rows;
+      }
+
+      function downloadSpreadsheetFallback(rows, filenameBase) {
+        // Fallback SpreadsheetML (.xls) jika SheetJS CDN tidak tersedia (offline)
+        const xmlEsc = s => String(s ?? '')
+          .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;');
+        const rowsXml = rows.map((row, rIdx) => {
+          const cells = row.map(cell => {
+            const isNum = rIdx > 0 && typeof cell === 'number' && Number.isFinite(cell);
+            const type = isNum ? 'Number' : 'String';
+            return `<Cell><Data ss:Type="${type}">${xmlEsc(cell)}</Data></Cell>`;
+          }).join('');
+          return `<Row>${cells}</Row>`;
+        }).join('');
+        const xml = `<?xml version="1.0" encoding="UTF-8"?>
+<?mso-application progid="Excel.Sheet"?>
+<Workbook xmlns="urn:schemas-microsoft-com:office:spreadsheet" xmlns:ss="urn:schemas-microsoft-com:office:spreadsheet">
+  <Worksheet ss:Name="Data_TKA"><Table>${rowsXml}</Table></Worksheet>
+</Workbook>`;
+        const blob = new Blob([xml], { type: 'application/vnd.ms-excel;charset=utf-8' });
+        triggerBlobDownload(blob, `${filenameBase}.xls`);
+      }
+
+      function triggerBlobDownload(blob, filename) {
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = filename;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
+      }
+
+      function exportExcelFile(includeActualData = false) {
+        const rows = buildExcelRows(includeActualData);
+        const filenameBase = includeActualData
+          ? `Rekap_Nilai_TKA_MIM_BASIN_${(state.settings.academicYear || '2026').replace(/[^\w-]/g, '_')}`
+          : 'Template_Nilai_TKA_MIM_BASIN';
+
+        if (typeof window.XLSX !== 'undefined') {
+          const wb = window.XLSX.utils.book_new();
+          const ws = window.XLSX.utils.aoa_to_sheet(rows);
+
+          // Atur lebar kolom agar rapi saat dibuka di Excel
+          ws['!cols'] = [
+            { wch: 14 }, // NIS
+            { wch: 28 }, // Nama Lengkap Siswa
+            { wch: 10 }, // Kelas
+            ...state.subjects.map(s => ({ wch: Math.max(16, s.length + 4) })),
+            { wch: 52 }  // Ucapan Selamat & Motivasi
+          ];
+          window.XLSX.utils.book_append_sheet(wb, ws, 'Data_TKA');
+
+          if (!includeActualData) {
+            const guideRows = [
+              ['PETUNJUK PENGISIAN TEMPLATE NILAI TKA MI MUHAMMADIYAH BASIN'],
+              [''],
+              ['1. Isi data siswa pada sheet "Data_TKA" mulai dari baris ke-2 (baris contoh boleh dihapus/ditimpa).'],
+              ['2. Jangan menghapus atau mengganti baris judul (baris ke-1) pada kolom NIS, Nama Lengkap Siswa, dan Kelas.'],
+              ['3. NIS wajib diisi dan unik untuk setiap siswa karena digunakan siswa untuk login bersama Nama Lengkap Siswa.'],
+              ['4. Nilai TKA diisi dengan angka skala 0 sampai 100 (contoh: 88 atau 87.5).'],
+              ['5. Jika ada mata pelajaran tambahan, cukup tambahkan kolom baru sebelum kolom "Ucapan Selamat & Motivasi".'],
+              ['6. Simpan file dalam format .xlsx, lalu unggah di Portal Guru → Tab "Template & Impor Excel".']
+            ];
+            const wsGuide = window.XLSX.utils.aoa_to_sheet(guideRows);
+            wsGuide['!cols'] = [{ wch: 92 }];
+            window.XLSX.utils.book_append_sheet(wb, wsGuide, 'Petunjuk_Pengisian');
+          }
+
+          window.XLSX.writeFile(wb, `${filenameBase}.xlsx`);
+          showToast(
+            includeActualData ? 'Rekap nilai Excel (.xlsx) berhasil diunduh.' : 'Template Excel (.xlsx) berhasil diunduh.',
+            'success'
+          );
+        } else {
+          downloadSpreadsheetFallback(rows, filenameBase);
+          showToast('File Excel (.xls) berhasil diunduh (mode offline).', 'success');
+        }
+      }
+
+      function parseCsvText(text) {
+        const rows = [];
+        let cur = [];
+        let field = '';
+        let inQuotes = false;
+        const cleanText = text.replace(/^\uFEFF/, '');
+        for (let i = 0; i < cleanText.length; i++) {
+          const ch = cleanText[i];
+          if (inQuotes) {
+            if (ch === '"' && cleanText[i + 1] === '"') {
+              field += '"';
+              i++;
+            } else if (ch === '"') {
+              inQuotes = false;
+            } else {
+              field += ch;
+            }
+          } else {
+            if (ch === '"') {
+              inQuotes = true;
+            } else if (ch === ',' || ch === ';') {
+              cur.push(field);
+              field = '';
+            } else if (ch === '\n' || ch === '\r') {
+              if (ch === '\r' && cleanText[i + 1] === '\n') i++;
+              cur.push(field);
+              if (cur.some(c => c.trim() !== '')) rows.push(cur);
+              cur = [];
+              field = '';
+            } else {
+              field += ch;
+            }
+          }
+        }
+        cur.push(field);
+        if (cur.some(c => c.trim() !== '')) rows.push(cur);
+        return rows;
+      }
+
+      async function handleExcelFileSelected(file) {
+        if (!file) return;
+        try {
+          let matrix = [];
+          const ext = file.name.split('.').pop().toLowerCase();
+
+          if (ext === 'csv') {
+            const text = await file.text();
+            matrix = parseCsvText(text);
+          } else if (typeof window.XLSX !== 'undefined') {
+            const buf = await file.arrayBuffer();
+            const wb = window.XLSX.read(buf, { type: 'array' });
+            const targetSheet = wb.SheetNames.includes('Data_TKA') ? 'Data_TKA' : wb.SheetNames[0];
+            const ws = wb.Sheets[targetSheet];
+            matrix = window.XLSX.utils.sheet_to_json(ws, { header: 1, defval: '' });
+          } else {
+            showToast('Library Excel belum termuat (offline). Gunakan format .csv atau periksa koneksi internet.', 'error');
+            return;
+          }
+
+          if (!matrix || matrix.length < 2) {
+            showToast('File Excel kosong atau hanya berisi baris judul.', 'error');
+            return;
+          }
+
+          const rawHeaders = matrix[0].map(h => String(h ?? '').trim());
+          const headerNorms = rawHeaders.map(h => normalizeText(h));
+
+          const nisIdx = headerNorms.findIndex(h => ['nis', 'no induk', 'nomor induk', 'nisn', 'nis siswa'].includes(h));
+          const namaIdx = headerNorms.findIndex(h => ['nama', 'nama siswa', 'nama lengkap', 'nama lengkap siswa'].includes(h));
+          const kelasIdx = headerNorms.findIndex(h => ['kelas', 'rombel'].includes(h));
+          const ucapanIdx = headerNorms.findIndex(h =>
+            h.includes('ucapan') || h.includes('motivasi') || h.includes('pesan') || h.includes('catatan')
+          );
+
+          if (nisIdx === -1 || namaIdx === -1) {
+            showToast('Kolom wajib "NIS" dan "Nama Lengkap Siswa" tidak ditemukan. Gunakan Template Excel portal ini.', 'error');
+            return;
+          }
+
+          const ignoredKeys = new Set(['no', 'nomor', 'rata-rata', 'rata rata', 'jumlah', 'total', 'predikat', 'status']);
+          const subjectCols = [];
+          rawHeaders.forEach((h, i) => {
+            if (!h) return;
+            if (i === nisIdx || i === namaIdx || i === kelasIdx || i === ucapanIdx) return;
+            if (ignoredKeys.has(headerNorms[i])) return;
+            subjectCols.push({ index: i, name: h });
+          });
+
+          const parsedStudents = [];
+          let skipped = 0;
+
+          for (let r = 1; r < matrix.length; r++) {
+            const row = matrix[r];
+            if (!row || !row.some(c => String(c ?? '').trim() !== '')) continue;
+            const nis = normalizeNis(row[nisIdx]);
+            const nama = String(row[namaIdx] ?? '').trim();
+            if (!nis || !nama) {
+              skipped++;
+              continue;
+            }
+            const kelas = kelasIdx !== -1 ? String(row[kelasIdx] ?? '').trim() : '';
+            const ucapan = ucapanIdx !== -1 ? String(row[ucapanIdx] ?? '').trim() : '';
+            const scores = {};
+            subjectCols.forEach(sc => {
+              const val = parseScore(row[sc.index]);
+              if (val !== null) scores[sc.name] = val;
+            });
+
+            parsedStudents.push({ nis, nama, kelas, scores, ucapan, isSample: false });
+          }
+
+          if (!parsedStudents.length) {
+            showToast('Tidak ada baris siswa yang valid ditemukan pada file Excel.', 'error');
+            return;
+          }
+
+          const detectedSubjects = subjectCols.map(s => s.name);
+          pendingImport = { students: parsedStudents, detectedSubjects, skipped };
+          renderImportPreview();
+        } catch (err) {
+          console.error(err);
+          showToast('Gagal membaca file Excel. Pastikan format file valid (.xlsx / .xls / .csv).', 'error');
+        } finally {
+          $('excel-file-input').value = '';
+        }
+      }
+
+      function renderImportPreview() {
+        if (!pendingImport) return;
+        const { students, detectedSubjects, skipped } = pendingImport;
+        const existingNisSet = new Set(state.students.map(s => s.nis));
+        const updateCount = students.filter(s => existingNisSet.has(s.nis)).length;
+        const newCount = students.length - updateCount;
+
+        $('import-summary-text').textContent =
+          `Ditemukan ${students.length} data siswa valid (${newCount} baru, ${updateCount} memperbarui NIS yang sudah ada)` +
+          (skipped ? ` • ${skipped} baris kosong/tidak lengkap dilewati.` : '.') +
+          (detectedSubjects.length ? ` Mapel terdeteksi: ${detectedSubjects.join(', ')}.` : '');
+
+        $('import-preview-head').innerHTML = `
+          <tr>
+            <th>NIS</th>
+            <th>Nama Lengkap Siswa</th>
+            <th>Kelas</th>
+            ${detectedSubjects.map(s => `<th>${escapeHtml(s)}</th>`).join('')}
+            <th>Ucapan &amp; Motivasi</th>
+          </tr>
+        `;
+
+        $('import-preview-body').innerHTML = students.slice(0, 50).map(s => `
+          <tr>
+            <td class="num-cell"><span class="mono">${escapeHtml(s.nis)}</span></td>
+            <td><strong>${escapeHtml(s.nama)}</strong></td>
+            <td>${escapeHtml(s.kelas || '-')}</td>
+            ${detectedSubjects.map(subj => `<td class="num-cell">${s.scores[subj] !== undefined ? formatScore(s.scores[subj]) : '-'}</td>`).join('')}
+            <td><div class="msg-preview">${escapeHtml(s.ucapan || '-')}</div></td>
+          </tr>
+        `).join('');
+
+        $('import-preview-box').classList.add('show');
+      }
+
+      function applyPendingImport(mode) {
+        if (!pendingImport) return;
+        const { students, detectedSubjects } = pendingImport;
+
+        // Pastikan seluruh mapel baru dari Excel ikut terdaftar
+        detectedSubjects.forEach(subj => {
+          if (!state.subjects.includes(subj)) state.subjects.push(subj);
+        });
+
+        if (mode === 'replace') {
+          state.students = students;
+          if (detectedSubjects.length) state.subjects = [...detectedSubjects];
+        } else {
+          // Merge berdasarkan NIS (hapus sample jika masih ada? Tidak wajib, cukup merge NIS)
+          const map = new Map(state.students.map(s => [s.nis, s]));
+          students.forEach(incoming => {
+            const prev = map.get(incoming.nis);
+            if (prev) {
+              map.set(incoming.nis, {
+                ...prev,
+                nama: incoming.nama,
+                kelas: incoming.kelas || prev.kelas,
+                scores: { ...prev.scores, ...incoming.scores },
+                ucapan: incoming.ucapan || prev.ucapan,
+                isSample: false
+              });
+            } else {
+              map.set(incoming.nis, incoming);
+            }
+          });
+          state.students = Array.from(map.values());
+        }
+
+        pendingImport = null;
+        $('import-preview-box').classList.remove('show');
+        saveLocalState(true);
+        renderTeacherDashboard();
+        showToast(
+          mode === 'replace'
+            ? `Berhasil mengganti seluruh data dengan ${state.students.length} siswa dari Excel.`
+            : `Berhasil mengimpor dan menggabungkan data siswa dari Excel.`,
+          'success'
+        );
+      }
+
+      /* =========================================================================
+       * GITHUB REST API SYNC
+       * ========================================================================= */
+      function readGithubForm() {
+        return {
+          owner: $('gh-owner').value.trim(),
+          repo: $('gh-repo').value.trim(),
+          branch: $('gh-branch').value.trim() || 'main',
+          path: $('gh-path').value.trim().replace(/^\/+/, '') || 'data-tka.json',
+          token: $('gh-token').value.trim()
+        };
+      }
+
+      function saveGithubConfig() {
+        ghConfig = readGithubForm();
+        try {
+          localStorage.setItem(STORAGE_GH_KEY, JSON.stringify(ghConfig));
+        } catch (_) {}
+        updateSyncBadge();
+      }
+
+      async function testGithubConnection() {
+        saveGithubConfig();
+        if (!ghConfig.owner || !ghConfig.repo) {
+          showAlert('github-alert', 'Isi Username GitHub dan Nama Repository terlebih dahulu.', 'error');
+          return;
+        }
+        showAlert('github-alert', 'Sedang menguji koneksi ke repositori GitHub...', 'info');
+        try {
+          const headers = { Accept: 'application/vnd.github+json' };
+          if (ghConfig.token) headers.Authorization = `Bearer ${ghConfig.token}`;
+          const res = await fetch(`https://api.github.com/repos/${encodeURIComponent(ghConfig.owner)}/${encodeURIComponent(ghConfig.repo)}`, { headers });
+          if (!res.ok) {
+            const err = await res.json().catch(() => ({}));
+            throw new Error(err.message || `HTTP ${res.status}`);
+          }
+          const repoData = await res.json();
+          const permNote = repoData.permissions?.push
+            ? 'Token memiliki izin tulis (Push Aktif).'
+            : (ghConfig.token ? 'Repositori ditemukan, tetapi pastikan token memiliki izin Contents: Read and write.' : 'Repositori publik ditemukan (Mode baca / unggah manual).');
+          showAlert('github-alert', `Terhubung ke ${repoData.full_name} (branch default: ${repoData.default_branch}). ${permNote}`, 'success');
+        } catch (err) {
+          showAlert('github-alert', `Gagal terhubung ke GitHub: ${err.message}`, 'error');
+        }
+      }
+
+      async function pushDataToGithub() {
+        saveGithubConfig();
+        if (!ghConfig.owner || !ghConfig.repo || !ghConfig.token) {
+          showAlert('github-alert', 'Untuk mengirim data langsung ke GitHub, isi Username GitHub, Nama Repository, dan Personal Access Token (PAT). Atau gunakan tombol "Unduh data-tka.json" untuk unggah manual.', 'warning');
+          return;
+        }
+
+        const btn = $('push-gh-btn');
+        btn.disabled = true;
+        btn.textContent = 'Mengirim ke GitHub...';
+        showAlert('github-alert', 'Sedang menyinkronkan data-tka.json ke GitHub...', 'info');
+
+        try {
+          const apiBase = `https://api.github.com/repos/${encodeURIComponent(ghConfig.owner)}/${encodeURIComponent(ghConfig.repo)}/contents/${ghConfig.path.split('/').map(encodeURIComponent).join('/')}`;
+          const headers = {
+            Accept: 'application/vnd.github+json',
+            Authorization: `Bearer ${ghConfig.token}`,
+            'Content-Type': 'application/json'
+          };
+
+          // Cek SHA file jika sudah ada
+          let sha = undefined;
+          const checkRes = await fetch(`${apiBase}?ref=${encodeURIComponent(ghConfig.branch)}`, { headers });
+          if (checkRes.ok) {
+            const existing = await checkRes.json();
+            sha = existing.sha;
+          } else if (checkRes.status !== 404) {
+            const err = await checkRes.json().catch(() => ({}));
+            throw new Error(err.message || `Gagal memeriksa file (HTTP ${checkRes.status})`);
+          }
+
+          const payloadStr = JSON.stringify(serializePortalData(), null, 2);
+          const body = {
+            message: `Update data nilai TKA MI Muhammadiyah Basin (${state.students.length} siswa)`,
+            content: utf8ToBase64(payloadStr),
+            branch: ghConfig.branch
+          };
+          if (sha) body.sha = sha;
+
+          const putRes = await fetch(apiBase, {
+            method: 'PUT',
+            headers,
+            body: JSON.stringify(body)
+          });
+
+          if (!putRes.ok) {
+            const err = await putRes.json().catch(() => ({}));
+            throw new Error(err.message || `Gagal menyimpan file (HTTP ${putRes.status})`);
+          }
+
+          clearDirtyFlag();
+          showAlert('github-alert', `Berhasil! File ${ghConfig.path} di ${ghConfig.owner}/${ghConfig.repo} (${ghConfig.branch}) telah diperbarui. Siswa kini dapat mengakses nilai terbaru.`, 'success');
+          showToast('Data TKA berhasil disinkronkan ke GitHub!', 'success');
+        } catch (err) {
+          showAlert('github-alert', `Gagal mengirim data ke GitHub: ${err.message}`, 'error');
+        } finally {
+          btn.disabled = false;
+          btn.textContent = 'Kirim Data ke GitHub';
+        }
+      }
+
+      /* =========================================================================
+       * EVENT LISTENERS
+       * ========================================================================= */
+      function bindEvents() {
+        // Role tab switcher
+        $('tab-btn-siswa').addEventListener('click', () => switchAuthTab('siswa'));
+        $('tab-btn-guru').addEventListener('click', () => switchAuthTab('guru'));
+
+        // Show/hide password
+        $('toggle-password-btn').addEventListener('click', () => {
+          const inp = $('teacher-password');
+          inp.type = inp.type === 'password' ? 'text' : 'password';
+        });
+
+        // Quick demo fill
+        $('fill-demo-student-btn').addEventListener('click', () => {
+          switchAuthTab('siswa');
+          $('student-nis').value = '2026001';
+          $('student-name').value = 'Ahmad Fauzan Pratama';
+          $('student-nis').focus();
+        });
+
+        $('fill-demo-teacher-btn').addEventListener('click', () => {
+          switchAuthTab('guru');
+          $('teacher-username').value = 'guru';
+          $('teacher-password').value = 'mimbasin2026';
+          $('teacher-username').focus();
+        });
+
+        // Student Login
+        $('student-login-form').addEventListener('submit', (e) => {
+          e.preventDefault();
+          showAlert('student-login-alert', '');
+          const nisInput = normalizeNis($('student-nis').value);
+          const nameInput = normalizeText($('student-name').value);
+
+          if (!nisInput || !nameInput) {
+            showAlert('student-login-alert', 'Mohon masukkan NIS dan Nama Lengkap Siswa terlebih dahulu.');
+            return;
+          }
+
+          const found = state.students.find(s =>
+            normalizeNis(s.nis) === nisInput && normalizeText(s.nama) === nameInput
+          );
+
+          if (!found) {
+            const nisExists = state.students.some(s => normalizeNis(s.nis) === nisInput);
+            if (nisExists) {
+              showAlert('student-login-alert', 'NIS ditemukan, tetapi Nama Lengkap Siswa belum sesuai. Pastikan ejaan nama lengkap sama dengan data madrasah.');
+            } else {
+              showAlert('student-login-alert', 'Data siswa tidak ditemukan. Periksa kembali NIS dan Nama Lengkap Siswa Anda.');
+            }
+            return;
+          }
+
+          renderStudentResult(found, false);
+        });
+
+        // Teacher Login
+        $('teacher-login-form').addEventListener('submit', (e) => {
+          e.preventDefault();
+          showAlert('teacher-login-alert', '');
+          const user = $('teacher-username').value.trim();
+          const pass = $('teacher-password').value;
+
+          if (!user || !pass) {
+            showAlert('teacher-login-alert', 'Masukkan username dan password guru.');
+            return;
+          }
+
+          if (user.toLowerCase() !== state.teacherAuth.username.toLowerCase() || sha256Hex(pass) !== state.teacherAuth.passwordHash) {
+            showAlert('teacher-login-alert', 'Username atau password guru salah. Silakan coba kembali.');
+            return;
+          }
+
+          currentSession = { role: 'teacher' };
+          renderTeacherDashboard();
+          showView('view-teacher');
+          showToast(`Selamat datang di Panel Guru, ${state.teacherAuth.username}!`, 'success');
+        });
+
+        // Logout & Navigation
+        $('topbar-logout-btn').addEventListener('click', logout);
+        $('student-logout-btn').addEventListener('click', () => {
+          if (currentSession?.previewFromTeacher) {
+            currentSession = { role: 'teacher' };
+            showView('view-teacher');
+          } else {
+            logout();
+          }
+        });
+        $('back-to-teacher-btn').addEventListener('click', () => {
+          currentSession = { role: 'teacher' };
+          showView('view-teacher');
+        });
+        $('print-result-btn').addEventListener('click', () => window.print());
+
+        // Teacher sub-tabs
+        document.querySelectorAll('.teacher-tab').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const target = btn.dataset.tab;
+            document.querySelectorAll('.teacher-tab').forEach(b => {
+              const active = b === btn;
+              b.classList.toggle('active', active);
+              b.setAttribute('aria-selected', String(active));
+            });
+            document.querySelectorAll('.tab-panel').forEach(p => {
+              p.classList.toggle('active', p.id === target);
+            });
+          });
+        });
+
+        $('goto-github-tab-btn').addEventListener('click', () => {
+          document.querySelector('.teacher-tab[data-tab="panel-github"]').click();
+        });
+
+        // Search & Filter
+        $('search-student-input').addEventListener('input', renderStudentsTable);
+        $('filter-kelas-select').addEventListener('change', renderStudentsTable);
+
+        // Table row actions (delegated)
+        $('students-table-body').addEventListener('click', (e) => {
+          const btn = e.target.closest('button[data-action]');
+          if (!btn) return;
+          const nis = btn.dataset.nis;
+          const action = btn.dataset.action;
+          const student = state.students.find(s => s.nis === nis);
+          if (!student) return;
+
+          if (action === 'preview') {
+            renderStudentResult(student, true);
+          } else if (action === 'edit') {
+            openStudentModal(student);
+          } else if (action === 'delete') {
+            if (confirm(`Hapus data siswa "${student.nama}" (NIS: ${student.nis})?`)) {
+              state.students = state.students.filter(s => s.nis !== nis);
+              saveLocalState(true);
+              renderTeacherDashboard();
+              showToast(`Data ${student.nama} telah dihapus.`, 'default');
+            }
+          }
+        });
+
+        // Add/Edit Student Modal
+        $('open-add-student-btn').addEventListener('click', () => openStudentModal(null));
+        $('close-student-modal-btn').addEventListener('click', closeStudentModal);
+        $('cancel-student-modal-btn').addEventListener('click', closeStudentModal);
+        $('student-modal').addEventListener('click', (e) => {
+          if (e.target === $('student-modal')) closeStudentModal();
+        });
+
+        document.querySelectorAll('.msg-preset').forEach(chip => {
+          chip.addEventListener('click', () => {
+            $('input-ucapan').value = chip.dataset.msg;
+          });
+        });
+
+        $('student-form').addEventListener('submit', (e) => {
+          e.preventDefault();
+          showAlert('student-form-alert', '');
+          const origNis = $('edit-original-nis').value;
+          const nis = normalizeNis($('input-nis').value);
+          const nama = $('input-nama').value.trim();
+          const kelas = $('input-kelas').value.trim();
+          const ucapan = $('input-ucapan').value.trim();
+
+          if (!nis || !nama || !kelas) {
+            showAlert('student-form-alert', 'NIS, Nama Lengkap Siswa, dan Kelas wajib diisi.');
+            return;
+          }
+
+          if (nis !== origNis && state.students.some(s => s.nis === nis)) {
+            showAlert('student-form-alert', `NIS ${nis} sudah terdaftar atas siswa lain.`);
+            return;
+          }
+
+          const scores = {};
+          let invalidScore = false;
+          document.querySelectorAll('.modal-score-input').forEach(inp => {
+            const val = parseScore(inp.value);
+            if (val === null) invalidScore = true;
+            else scores[inp.dataset.subject] = val;
+          });
+
+          if (invalidScore) {
+            showAlert('student-form-alert', 'Pastikan seluruh nilai mata pelajaran diisi angka valid (0 – 100).');
+            return;
+          }
+
+          const record = { nis, nama, kelas, scores, ucapan, isSample: false };
+          if (origNis) {
+            const idx = state.students.findIndex(s => s.nis === origNis);
+            if (idx !== -1) state.students[idx] = record;
+            else state.students.push(record);
+          } else {
+            state.students.push(record);
+          }
+
+          saveLocalState(true);
+          renderTeacherDashboard();
+          closeStudentModal();
+          showToast(origNis ? `Data ${nama} berhasil diperbarui.` : `Data ${nama} berhasil ditambahkan.`, 'success');
+        });
+
+        // Excel Export & Import
+        $('quick-download-template-btn').addEventListener('click', () => exportExcelFile(false));
+        $('download-excel-template-btn').addEventListener('click', () => exportExcelFile(false));
+        $('export-rekap-excel-btn').addEventListener('click', () => exportExcelFile(true));
+        $('download-rekap-btn-2').addEventListener('click', () => exportExcelFile(true));
+
+        const dropzone = $('excel-dropzone');
+        $('excel-file-input').addEventListener('change', (e) => handleExcelFileSelected(e.target.files[0]));
+        ['dragenter', 'dragover'].forEach(ev => dropzone.addEventListener(ev, (e) => {
+          e.preventDefault();
+          dropzone.classList.add('dragover');
+        }));
+        ['dragleave', 'drop'].forEach(ev => dropzone.addEventListener(ev, (e) => {
+          e.preventDefault();
+          dropzone.classList.remove('dragover');
+        }));
+        dropzone.addEventListener('drop', (e) => {
+          const file = e.dataTransfer?.files?.[0];
+          if (file) handleExcelFileSelected(file);
+        });
+
+        $('cancel-import-btn').addEventListener('click', () => {
+          pendingImport = null;
+          $('import-preview-box').classList.remove('show');
+        });
+        $('confirm-import-merge-btn').addEventListener('click', () => applyPendingImport('merge'));
+        $('confirm-import-replace-btn').addEventListener('click', () => applyPendingImport('replace'));
+
+        // Subjects Management
+        function addSubject(name) {
+          const clean = String(name || '').trim();
+          if (!clean) return;
+          if (state.subjects.some(s => normalizeText(s) === normalizeText(clean))) {
+            showToast(`Mata pelajaran "${clean}" sudah ada.`, 'error');
+            return;
+          }
+          state.subjects.push(clean);
+          saveLocalState(true);
+          renderTeacherDashboard();
+          showToast(`Mata pelajaran "${clean}" ditambahkan.`, 'success');
+        }
+
+        $('add-subject-form').addEventListener('submit', (e) => {
+          e.preventDefault();
+          addSubject($('new-subject-input').value);
+          $('new-subject-input').value = '';
+        });
+
+        $('quick-subject-chips').addEventListener('click', (e) => {
+          const chip = e.target.closest('button[data-subject]');
+          if (chip) addSubject(chip.dataset.subject);
+        });
+
+        $('subjects-chip-list').addEventListener('click', (e) => {
+          const btn = e.target.closest('button[data-remove-subject]');
+          if (!btn) return;
+          if (state.subjects.length <= 1) {
+            showToast('Minimal harus terdapat 1 mata pelajaran TKA.', 'error');
+            return;
+          }
+          const target = btn.dataset.removeSubject;
+          state.subjects = state.subjects.filter(s => s !== target);
+          saveLocalState(true);
+          renderTeacherDashboard();
+          showToast(`Mata pelajaran "${target}" dihapus dari daftar aktif.`, 'default');
+        });
+
+        // School Settings
+        $('school-settings-form').addEventListener('submit', (e) => {
+          e.preventDefault();
+          state.settings.academicYear = $('set-academic-year').value.trim() || '2026/2027';
+          state.settings.teacherSign = $('set-teacher-sign').value.trim() || 'Dewan Guru MI Muhammadiyah Basin';
+          state.settings.headmaster = $('set-headmaster').value.trim() || 'Kepala MI Muhammadiyah Basin';
+          saveLocalState(true);
+          showToast('Pengaturan portal berhasil disimpan.', 'success');
+        });
+
+        // Teacher Credentials Update
+        $('teacher-creds-form').addEventListener('submit', (e) => {
+          e.preventDefault();
+          const newUser = $('cred-new-username').value.trim();
+          const curPass = $('cred-current-password').value;
+          const newPass = $('cred-new-password').value;
+
+          if (sha256Hex(curPass) !== state.teacherAuth.passwordHash) {
+            showAlert('creds-alert', 'Password saat ini tidak sesuai.', 'error');
+            return;
+          }
+          if (!newUser || newPass.length < 6) {
+            showAlert('creds-alert', 'Username wajib diisi dan password baru minimal 6 karakter.', 'error');
+            return;
+          }
+
+          state.teacherAuth.username = newUser;
+          state.teacherAuth.passwordHash = sha256Hex(newPass);
+          $('cred-current-password').value = '';
+          $('cred-new-password').value = '';
+          saveLocalState(true);
+          $('active-user-label').textContent = `Guru: ${state.teacherAuth.username}`;
+          showAlert('creds-alert', 'Username & password guru berhasil diperbarui. Jangan lupa sinkronkan ke GitHub agar berlaku di semua perangkat.', 'success');
+        });
+
+        // Data Management
+        $('clear-all-students-btn').addEventListener('click', () => {
+          if (confirm('Yakin ingin menghapus SELURUH data siswa? Pastikan Bapak/Ibu sudah mengekspor cadangan Excel jika masih diperlukan.')) {
+            state.students = [];
+            saveLocalState(true);
+            renderTeacherDashboard();
+            showToast('Seluruh data siswa berhasil dikosongkan.', 'default');
+          }
+        });
+
+        $('reset-demo-data-btn').addEventListener('click', () => {
+          if (confirm('Muat ulang 3 data siswa contoh (Bahasa Indonesia & Matematika)?')) {
+            state.subjects = [...PORTAL_DEFAULTS.subjects];
+            state.students = structuredClone(PORTAL_DEFAULTS.sampleStudents);
+            saveLocalState(true);
+            renderTeacherDashboard();
+            showToast('Data contoh berhasil dimuat ulang.', 'success');
+          }
+        });
+
+        // GitHub Config & Actions
+        $('github-config-form').addEventListener('submit', (e) => {
+          e.preventDefault();
+          saveGithubConfig();
+          showAlert('github-alert', 'Konfigurasi GitHub disimpan di browser ini.', 'success');
+        });
+        $('test-gh-btn').addEventListener('click', testGithubConnection);
+        $('push-gh-btn').addEventListener('click', pushDataToGithub);
+        $('pull-gh-btn').addEventListener('click', async () => {
+          saveGithubConfig();
+          showAlert('github-alert', 'Mengambil data terbaru dari GitHub...', 'info');
+          const res = await fetchRemoteData(true);
+          if (res.loaded) {
+            renderTeacherDashboard();
+            showAlert('github-alert', `Berhasil menarik data terbaru (${state.students.length} siswa) dari GitHub.`, 'success');
+            showToast('Data terbaru berhasil ditarik dari GitHub.', 'success');
+          } else {
+            showAlert('github-alert', 'File data-tka.json belum ditemukan di repositori/branch tersebut.', 'warning');
+          }
+        });
+
+        $('download-json-btn').addEventListener('click', () => {
+          const str = JSON.stringify(serializePortalData(), null, 2);
+          const blob = new Blob([str], { type: 'application/json;charset=utf-8' });
+          triggerBlobDownload(blob, ghConfig.path.split('/').pop() || 'data-tka.json');
+          showToast('File data-tka.json berhasil diunduh. Unggah file ini ke repositori GitHub Anda.', 'success');
+        });
+      }
+
+      /* =========================================================================
+       * INISIALISASI
+       * ========================================================================= */
+      async function init() {
+        loadLocalState();
+        bindEvents();
+        updateDemoHintVisibility();
+        updateSyncBadge();
+        await fetchRemoteData(false);
+        updateDemoHintVisibility();
+      }
+
+      init();
+    })();
+  </script>
+</body>
+</html>
