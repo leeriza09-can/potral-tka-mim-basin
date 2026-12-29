@@ -1190,6 +1190,89 @@
       gap: 18px;
     }
 
+    /* Kartu Identitas Guru / Wali Kelas (dikontrol oleh Admin) */
+    .teacher-identity-banner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+      padding: 16px 20px;
+      border-radius: var(--radius-md);
+      background: linear-gradient(135deg, #1e1b4b 0%, #312e81 55%, #1d4ed8 100%);
+      color: #ffffff;
+      box-shadow: var(--shadow-soft);
+    }
+
+    .teacher-identity-left {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      min-width: 0;
+    }
+
+    .teacher-avatar-badge {
+      width: 46px;
+      height: 46px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #fde68a;
+      flex-shrink: 0;
+    }
+
+    .teacher-identity-kicker {
+      font-size: 0.7rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: #fde68a;
+    }
+
+    .teacher-identity-name {
+      margin: 2px 0 0;
+      font-size: 1.12rem;
+      font-weight: 800;
+      color: #ffffff;
+      line-height: 1.25;
+    }
+
+    .teacher-identity-meta {
+      margin-top: 4px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      font-size: 0.8rem;
+      color: rgba(224, 231, 255, 0.92);
+      font-weight: 600;
+    }
+
+    .teacher-identity-pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 2px 10px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.18);
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      color: #ffffff;
+      font-size: 0.75rem;
+      font-weight: 700;
+    }
+
+    .teacher-identity-note {
+      font-size: 0.74rem;
+      font-weight: 600;
+      color: rgba(224, 231, 255, 0.82);
+      background: rgba(15, 23, 42, 0.22);
+      padding: 6px 11px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
     .stats-grid {
       display: grid;
       grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -2215,7 +2298,7 @@
                 <span>Pengaturan Portal</span>
               </button>
 
-              <button class="sidebar-nav-item" data-tab="panel-sync" role="tab" aria-selected="false" type="button">
+              <button class="sidebar-nav-item admin-only" data-tab="panel-sync" role="tab" aria-selected="false" type="button">
                 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 4 23 10 17 10"/><polyline points="1 20 1 14 7 14"/><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/></svg>
                 <span>Sinkronisasi Data</span>
                 <span id="sidebar-dirty-dot" class="dirty-dot" title="Ada perubahan belum dipublikasikan"></span>
@@ -2223,7 +2306,7 @@
             </nav>
 
             <div class="sidebar-footer">
-              <div class="sidebar-sync-status">
+              <div class="sidebar-sync-status admin-only">
                 <span id="sync-status-dot" class="sync-dot"></span>
                 <span id="sync-status-text">Data Portal Aktif</span>
               </div>
@@ -2236,6 +2319,24 @@
 
           <!-- AREA KERJA UTAMA -->
           <div class="teacher-main">
+            <!-- Identitas Guru / Wali Kelas (Khusus Akun Guru, dikontrol Admin) -->
+            <div id="teacher-identity-banner" class="teacher-identity-banner teacher-only">
+              <div class="teacher-identity-left">
+                <div class="teacher-avatar-badge" aria-hidden="true">
+                  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+                </div>
+                <div style="min-width:0;">
+                  <div class="teacher-identity-kicker">Guru / Wali Kelas</div>
+                  <h2 id="teacher-banner-name" class="teacher-identity-name">-</h2>
+                  <div class="teacher-identity-meta">
+                    <span id="teacher-banner-jabatan" class="teacher-identity-pill">Wali Kelas</span>
+                    <span id="teacher-banner-username">@guru</span>
+                  </div>
+                </div>
+              </div>
+              <div class="teacher-identity-note">Identitas dikelola Admin</div>
+            </div>
+
             <!-- Ringkasan Statistik -->
             <div class="stats-grid">
               <div class="stat-card clickable" id="stat-card-students">
@@ -2275,7 +2376,7 @@
                   </button>
                 </div>
 
-                <div id="unsynced-banner" class="alert alert-warning" role="status">
+                <div id="unsynced-banner" class="alert alert-warning admin-only" role="status">
                   <span style="flex:1;">Ada perubahan data yang belum dipublikasikan. Buka menu <strong>Sinkronisasi Data</strong> untuk memperbarui data publik.</span>
                   <button id="goto-sync-tab-btn" type="button" class="btn btn-outline btn-sm">Sinkronkan</button>
                 </div>
@@ -2522,8 +2623,8 @@
                 </div>
               </div>
 
-              <!-- SUB-PANEL 5: SINKRONISASI DATA -->
-              <div id="panel-sync" class="tab-panel">
+              <!-- SUB-PANEL 5 (KHUSUS ADMIN): SINKRONISASI DATA -->
+              <div id="panel-sync" class="tab-panel admin-only">
                 <div class="panel-title-bar">
                   <div>
                     <h2>Sinkronisasi &amp; Publikasi Data</h2>
@@ -2664,7 +2765,7 @@
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l-.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
         <span>Atur</span>
       </button>
-      <button type="button" class="mobile-nav-btn" data-mob-tab="panel-sync">
+      <button type="button" class="mobile-nav-btn admin-only" data-mob-tab="panel-sync">
         <span id="mobile-dirty-dot" class="mobile-dot"></span>
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 4 23 10 17 10"/><polyline points="1 20 1 14 7 14"/><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/></svg>
         <span>Sinkron</span>
@@ -2748,8 +2849,8 @@
           <input type="hidden" id="edit-teacher-id" />
 
           <div class="form-group">
-            <label class="form-label" for="ta-nama">Nama Lengkap Guru *</label>
-            <input id="ta-nama" class="form-input" type="text" placeholder="Contoh: Siti Aminah, S.Pd." required />
+            <label class="form-label" for="ta-nama">Nama Guru / Wali Kelas *</label>
+            <input id="ta-nama" class="form-input" type="text" placeholder="Contoh: Ust. Ahmad Fauzi, S.Pd." required />
           </div>
 
           <div class="form-grid-2">
@@ -2758,7 +2859,7 @@
               <input id="ta-username" class="form-input" type="text" placeholder="Contoh: guru_via" autocomplete="off" required />
             </div>
             <div class="form-group">
-              <label class="form-label" for="ta-jabatan">Jabatan / Kelas Ampuan</label>
+              <label class="form-label" for="ta-jabatan">Wali Kelas / Jabatan</label>
               <input id="ta-jabatan" class="form-input" type="text" placeholder="Contoh: Wali Kelas VI A" />
             </div>
           </div>
@@ -2828,11 +2929,20 @@
         teachers: [
           {
             id: 'guru-1',
-            nama: 'Guru MI Muhammadiyah Basin',
+            nama: 'Ust. Ahmad Fauzi, S.Pd.',
             username: 'guru',
             // SHA-256 dari "mimbasin2026"
             passwordHash: '8eda58936fafa322b714d4486b71e66c1157eec549797d2756ee826fb050f19d',
-            jabatan: 'Wali Kelas VI',
+            jabatan: 'Wali Kelas VI A',
+            active: true
+          },
+          {
+            id: 'guru-2',
+            nama: 'Ustadzah Siti Aminah, S.Pd.I.',
+            username: 'guru2',
+            // SHA-256 dari "mimbasin2026"
+            passwordHash: '8eda58936fafa322b714d4486b71e66c1157eec549797d2756ee826fb050f19d',
+            jabatan: 'Wali Kelas VI B',
             active: true
           }
         ],
@@ -3203,9 +3313,9 @@
             text.textContent = 'Data Portal Aktif';
           }
         }
-        if (unsyncedBanner) unsyncedBanner.classList.toggle('show', isDirty);
-        if (sidebarDot) sidebarDot.classList.toggle('show', isDirty);
-        if (mobileDot) mobileDot.classList.toggle('show', isDirty);
+        if (unsyncedBanner) unsyncedBanner.classList.toggle('show', isDirty && isAdminSession());
+        if (sidebarDot) sidebarDot.classList.toggle('show', isDirty && isAdminSession());
+        if (mobileDot) mobileDot.classList.toggle('show', isDirty && isAdminSession());
       }
 
       async function fetchRemoteData(forceOverwrite = false) {
@@ -3275,10 +3385,19 @@
           $('creds-card-desc').textContent = 'Ubah username dan password Admin. Password disimpan terenkripsi (SHA-256).';
         } else {
           const teacher = getActiveTeacherObj();
-          $('sidebar-panel-title').textContent = 'Panel Guru';
+          const tName = teacher ? teacher.nama : 'Guru / Wali Kelas';
+          const tRole = (teacher && teacher.jabatan) ? teacher.jabatan : 'Wali Kelas';
+          const tUser = teacher ? `@${teacher.username}` : '';
+
+          $('sidebar-panel-title').textContent = tName;
           badge.textContent = 'Guru';
           badge.className = 'role-pill-badge role-pill-teacher';
-          $('sidebar-user-sub').textContent = teacher ? `${teacher.nama} (${teacher.username})` : 'Akun Guru';
+          $('sidebar-user-sub').textContent = tRole;
+
+          $('teacher-banner-name').textContent = tName;
+          $('teacher-banner-jabatan').textContent = tRole;
+          $('teacher-banner-username').textContent = tUser;
+
           $('creds-card-title').textContent = 'Keamanan Akun Saya';
           $('creds-card-desc').textContent = 'Ubah username atau password akun guru Anda sendiri.';
         }
@@ -3316,7 +3435,9 @@
           logoutBtn.style.display = 'inline-flex';
         } else if (isDashView && currentSession.role === 'teacher') {
           const t = getActiveTeacherObj();
-          userLabel.textContent = t ? `Guru: ${t.nama}` : 'Guru';
+          userLabel.textContent = t
+            ? (t.jabatan ? `${t.nama} • ${t.jabatan}` : t.nama)
+            : 'Guru / Wali Kelas';
           userChip.style.display = 'inline-flex';
           logoutBtn.style.display = 'inline-flex';
         } else if (currentSession.student) {
@@ -3348,7 +3469,7 @@
       }
 
       function switchDashboardTab(targetId) {
-        if (targetId === 'panel-teachers' && !isAdminSession()) {
+        if ((targetId === 'panel-teachers' || targetId === 'panel-sync') && !isAdminSession()) {
           targetId = 'panel-students';
         }
         document.querySelectorAll('.sidebar-nav-item').forEach(btn => {
@@ -4765,7 +4886,13 @@
           $('cred-new-password').value = '';
           saveLocalState(true);
           renderDashboard();
-          showAlert('creds-alert', 'Username dan password berhasil diperbarui. Publikasikan data di menu Sinkronisasi Data agar berlaku di semua perangkat.', 'success');
+          showAlert(
+            'creds-alert',
+            isAdminSession()
+              ? 'Username dan password Admin berhasil diperbarui. Publikasikan data di menu Sinkronisasi Data agar berlaku di semua perangkat.'
+              : 'Username dan password akun Anda berhasil diperbarui.',
+            'success'
+          );
         });
 
         // Data Management (Admin Only)

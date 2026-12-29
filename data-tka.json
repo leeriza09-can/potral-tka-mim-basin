@@ -17,10 +17,18 @@
   "teachers": [
     {
       "id": "guru-1",
-      "nama": "Guru MI Muhammadiyah Basin",
+      "nama": "Ust. Ahmad Fauzi, S.Pd.",
       "username": "guru",
       "passwordHash": "8eda58936fafa322b714d4486b71e66c1157eec549797d2756ee826fb050f19d",
-      "jabatan": "Wali Kelas VI",
+      "jabatan": "Wali Kelas VI A",
+      "active": true
+    },
+    {
+      "id": "guru-2",
+      "nama": "Ustadzah Siti Aminah, S.Pd.I.",
+      "username": "guru2",
+      "passwordHash": "8eda58936fafa322b714d4486b71e66c1157eec549797d2756ee826fb050f19d",
+      "jabatan": "Wali Kelas VI B",
       "active": true
     }
   ],
