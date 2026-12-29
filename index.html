@@ -53,7 +53,7 @@
       --shadow-sm: 0 1px 3px rgba(15, 23, 66, 0.06);
       --transition: 0.2s cubic-bezier(0.22, 1, 0.36, 1);
 
-      --sidebar-width: 264px;
+      --sidebar-width: 268px;
       --bottom-nav-height: 68px;
     }
 
@@ -76,7 +76,6 @@
       line-height: 1.55;
     }
 
-    /* Mode latar gradasi khusus halaman masuk & hasil siswa */
     body.mode-hero {
       background: linear-gradient(135deg, var(--bg-hero-start) 0%, var(--bg-hero-mid) 46%, var(--bg-hero-end) 100%);
       background-attachment: fixed;
@@ -260,7 +259,7 @@
       color: #ffffff;
       font-size: 0.8rem;
       font-weight: 600;
-      max-width: 220px;
+      max-width: 240px;
       overflow: hidden;
       text-overflow: ellipsis;
       white-space: nowrap;
@@ -270,6 +269,27 @@
       background: #f8fafc;
       border-color: var(--border);
       color: var(--text-primary);
+    }
+
+    .role-pill-badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 0.68rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .role-pill-admin {
+      background: #fef3c7;
+      color: #92400e;
+    }
+
+    .role-pill-teacher {
+      background: #eef2ff;
+      color: #3730a3;
     }
 
     /* ==================== MAIN CONTAINER ==================== */
@@ -307,7 +327,7 @@
 
     /* ==================== VIEW 1: PORTAL MASUK ==================== */
     .auth-wrapper {
-      max-width: 472px;
+      max-width: 492px;
       margin: 8px auto 0;
     }
 
@@ -359,8 +379,8 @@
 
     .role-switcher {
       display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 6px;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 5px;
       padding: 5px;
       border-radius: var(--radius-md);
       background: #f1f5f9;
@@ -371,17 +391,18 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 8px;
-      padding: 11px 14px;
+      gap: 6px;
+      padding: 10px 8px;
       border: none;
       border-radius: 10px;
       background: transparent;
       color: var(--text-secondary);
       font-family: inherit;
-      font-size: 0.92rem;
+      font-size: 0.86rem;
       font-weight: 700;
       cursor: pointer;
       transition: all var(--transition);
+      white-space: nowrap;
     }
 
     .role-tab:hover {
@@ -662,6 +683,10 @@
       font-weight: 600;
     }
 
+    .is-hidden {
+      display: none !important;
+    }
+
     /* ==================== VIEW 2: HASIL TKA SISWA ==================== */
     .student-container {
       max-width: 820px;
@@ -929,7 +954,7 @@
       border-top: 1px solid var(--border);
     }
 
-    /* ==================== VIEW 3: PANEL GURU + MODERN SIDEBAR ==================== */
+    /* ==================== VIEW 3: DASHBOARD ADMIN & PANEL GURU ==================== */
     .teacher-shell {
       display: grid;
       grid-template-columns: var(--sidebar-width) minmax(0, 1fr);
@@ -986,6 +1011,13 @@
       flex-shrink: 0;
     }
 
+    .sidebar-title-row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
     .sidebar-title {
       margin: 0;
       font-size: 0.92rem;
@@ -995,10 +1027,13 @@
     }
 
     .sidebar-sub {
-      margin: 2px 0 0;
+      margin: 3px 0 0;
       font-size: 0.74rem;
       color: var(--text-muted);
       font-weight: 600;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
 
     .sidebar-close-btn {
@@ -1167,6 +1202,16 @@
       border-radius: var(--radius-md);
       padding: 16px 18px;
       box-shadow: var(--shadow-sm);
+    }
+
+    .stat-card.clickable {
+      cursor: pointer;
+      transition: border-color var(--transition), transform var(--transition);
+    }
+
+    .stat-card.clickable:hover {
+      border-color: #a5b4fc;
+      transform: translateY(-1px);
     }
 
     .stat-label {
@@ -1345,7 +1390,7 @@
       font-size: 0.88rem;
     }
 
-    /* ==================== TWO-COL PANELS (EXCEL, SETTINGS, SYNC) ==================== */
+    /* ==================== TWO-COL PANELS ==================== */
     .two-col-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
@@ -1764,12 +1809,11 @@
     }
 
     @media (max-width: 899px) {
-      /* Sidebar berubah menjadi slide-over drawer di HP/tablet */
       .teacher-shell {
         grid-template-columns: 1fr;
       }
 
-      .mobile-menu-btn.show-on-teacher {
+      .mobile-menu-btn.show-on-dashboard {
         display: inline-flex;
       }
 
@@ -1778,7 +1822,7 @@
         top: 0;
         left: 0;
         bottom: 0;
-        width: min(290px, 84vw);
+        width: min(295px, 85vw);
         z-index: 70;
         border-radius: 0 var(--radius-lg) var(--radius-lg) 0;
         transform: translateX(-105%);
@@ -1795,7 +1839,6 @@
         justify-content: center;
       }
 
-      /* Aktifkan Mobile Footer Bottom Navigation Bar */
       .mobile-bottom-nav.visible {
         display: block;
       }
@@ -1872,6 +1915,10 @@
       .result-actions .btn {
         width: 100%;
       }
+      .role-tab {
+        font-size: 0.8rem;
+        padding: 9px 6px;
+      }
     }
   </style>
 </head>
@@ -1912,7 +1959,7 @@
 
     <!-- MAIN CONTENT -->
     <main class="main-content">
-      <!-- ==================== VIEW 1: PORTAL MASUK (SISWA & GURU) ==================== -->
+      <!-- ==================== VIEW 1: PORTAL MASUK (SISWA, GURU, ADMIN) ==================== -->
       <section id="view-auth" class="view active" aria-label="Halaman Masuk Portal TKA">
         <div class="auth-wrapper">
           <div class="hero-emblem-block">
@@ -1923,15 +1970,19 @@
 
           <div class="card">
             <div class="card-pad">
-              <!-- Role Tabs -->
+              <!-- Role Tabs: Akun Siswa | Akun Guru | Admin -->
               <div class="role-switcher" role="tablist" aria-label="Pilih Jenis Akun">
                 <button id="tab-btn-siswa" class="role-tab active" role="tab" aria-selected="true" aria-controls="form-siswa-panel" type="button">
-                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
                   Akun Siswa
                 </button>
                 <button id="tab-btn-guru" class="role-tab" role="tab" aria-selected="false" aria-controls="form-guru-panel" type="button">
-                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
                   Akun Guru
+                </button>
+                <button id="tab-btn-admin" class="role-tab" role="tab" aria-selected="false" aria-controls="form-admin-panel" type="button">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+                  Admin
                 </button>
               </div>
 
@@ -1971,7 +2022,7 @@
                 </form>
               </div>
 
-              <!-- FORM LOGIN GURU (Hanya Username, Password, dan Masuk / Login) -->
+              <!-- FORM LOGIN GURU -->
               <div id="form-guru-panel" role="tabpanel" aria-labelledby="tab-btn-guru" style="display:none;">
                 <div id="teacher-login-alert" class="alert alert-error" role="alert"></div>
 
@@ -2005,6 +2056,41 @@
                   </button>
                 </form>
               </div>
+
+              <!-- FORM LOGIN ADMIN -->
+              <div id="form-admin-panel" role="tabpanel" aria-labelledby="tab-btn-admin" style="display:none;">
+                <div id="admin-login-alert" class="alert alert-error" role="alert"></div>
+
+                <form id="admin-login-form" novalidate>
+                  <div class="form-group">
+                    <label class="form-label" for="admin-username">Username Admin</label>
+                    <div class="input-wrap">
+                      <span class="input-icon">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+                      </span>
+                      <input id="admin-username" class="form-input" type="text" autocomplete="username" placeholder="Username Admin" required />
+                    </div>
+                  </div>
+
+                  <div class="form-group">
+                    <label class="form-label" for="admin-password">Password</label>
+                    <div class="input-wrap">
+                      <span class="input-icon">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+                      </span>
+                      <input id="admin-password" class="form-input has-trailing" type="password" autocomplete="current-password" placeholder="Password Admin" required />
+                      <button id="toggle-admin-password-btn" class="input-toggle-btn" type="button" aria-label="Tampilkan atau sembunyikan password admin">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+                      </button>
+                    </div>
+                  </div>
+
+                  <button id="admin-login-submit" type="submit" class="btn btn-primary btn-block">
+                    Masuk / Login
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/><polyline points="10 17 15 12 10 7"/><line x1="15" y1="12" x2="3" y2="12"/></svg>
+                  </button>
+                </form>
+              </div>
             </div>
           </div>
         </div>
@@ -2014,12 +2100,12 @@
       <section id="view-student" class="view" aria-label="Hasil TKA Siswa">
         <div class="student-container">
           <div id="student-preview-banner" class="alert alert-info" style="margin-bottom:14px;">
-            <span style="flex:1;"><strong>Mode Pratinjau Guru:</strong> Tampilan yang dilihat siswa setelah masuk menggunakan NIS dan Nama Lengkap.</span>
-            <button id="back-to-teacher-btn" type="button" class="btn btn-secondary btn-sm">Kembali ke Panel Guru</button>
+            <span style="flex:1;"><strong>Mode Pratinjau:</strong> Tampilan yang dilihat siswa setelah masuk menggunakan NIS dan Nama Lengkap.</span>
+            <button id="back-to-dashboard-btn" type="button" class="btn btn-secondary btn-sm">Kembali ke Dashboard</button>
           </div>
 
           <article class="card">
-            <!-- KOP JUDUL: Hanya Logo MI, Pengumuman Hasil Tes Kemampuan Akademik, Tahun Pelajaran & Akreditasi -->
+            <!-- KOP JUDUL -->
             <div class="result-banner">
               <div class="result-banner-left">
                 <img class="result-banner-logo" src="assets/logo-mim-basin.png" data-school-logo="1" alt="Logo MI Muhammadiyah Basin" />
@@ -2078,17 +2164,20 @@
         </div>
       </section>
 
-      <!-- ==================== VIEW 3: PANEL GURU (MODERN SIDEBAR + WORKSPACE) ==================== -->
-      <section id="view-teacher" class="view" aria-label="Panel Guru Portal TKA">
+      <!-- ==================== VIEW 3: DASHBOARD ADMIN & PANEL GURU ==================== -->
+      <section id="view-dashboard" class="view" aria-label="Dashboard Pengelola Portal TKA">
         <div class="teacher-shell">
-          <!-- SIDEBAR NAVIGASI (Sticky di Desktop, Drawer di Handphone) -->
-          <aside id="teacher-sidebar" class="teacher-sidebar" aria-label="Menu Sidebar Guru">
+          <!-- SIDEBAR NAVIGASI -->
+          <aside id="teacher-sidebar" class="teacher-sidebar" aria-label="Menu Sidebar">
             <div class="sidebar-header">
               <div class="sidebar-brand-row">
                 <img src="assets/logo-mim-basin.png" data-school-logo="1" alt="Logo MI" />
-                <div>
-                  <h2 class="sidebar-title">Panel Guru</h2>
-                  <p class="sidebar-sub" id="sidebar-teacher-user">Akun Guru</p>
+                <div style="min-width:0;">
+                  <div class="sidebar-title-row">
+                    <h2 id="sidebar-panel-title" class="sidebar-title">Dashboard Admin</h2>
+                    <span id="sidebar-role-badge" class="role-pill-badge role-pill-admin">Admin</span>
+                  </div>
+                  <p class="sidebar-sub" id="sidebar-user-sub">admin</p>
                 </div>
               </div>
               <button id="sidebar-close-btn" type="button" class="sidebar-close-btn" aria-label="Tutup menu">&times;</button>
@@ -2102,11 +2191,18 @@
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#4f46e5" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
             </button>
 
-            <nav class="sidebar-nav" role="tablist" aria-label="Navigasi Panel Guru">
+            <nav class="sidebar-nav" role="tablist" aria-label="Navigasi Dashboard">
               <button class="sidebar-nav-item active" data-tab="panel-students" role="tab" aria-selected="true" type="button">
                 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
                 <span>Data Siswa &amp; Nilai</span>
                 <span id="sidebar-student-count" class="nav-count-pill">0</span>
+              </button>
+
+              <!-- Khusus Admin: Kelola Akun Guru -->
+              <button id="nav-item-teachers" class="sidebar-nav-item admin-only" data-tab="panel-teachers" role="tab" aria-selected="false" type="button">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M19 8v6"/><path d="M22 11h-6"/></svg>
+                <span>Kelola Akun Guru</span>
+                <span id="sidebar-teacher-count" class="nav-count-pill">0</span>
               </button>
 
               <button class="sidebar-nav-item" data-tab="panel-excel" role="tab" aria-selected="false" type="button">
@@ -2115,8 +2211,8 @@
               </button>
 
               <button class="sidebar-nav-item" data-tab="panel-settings" role="tab" aria-selected="false" type="button">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
-                <span>Mapel &amp; Pengaturan</span>
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l-.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+                <span>Pengaturan Portal</span>
               </button>
 
               <button class="sidebar-nav-item" data-tab="panel-sync" role="tab" aria-selected="false" type="button">
@@ -2138,11 +2234,11 @@
             </div>
           </aside>
 
-          <!-- AREA KERJA UTAMA GURU -->
+          <!-- AREA KERJA UTAMA -->
           <div class="teacher-main">
             <!-- Ringkasan Statistik -->
             <div class="stats-grid">
-              <div class="stat-card">
+              <div class="stat-card clickable" id="stat-card-students">
                 <div class="stat-label">Total Siswa</div>
                 <div id="stat-total-students" class="stat-value">0</div>
                 <div id="stat-class-count" class="stat-sub">0 kelas terdaftar</div>
@@ -2150,21 +2246,21 @@
               <div class="stat-card">
                 <div class="stat-label">Rata-Rata TKA</div>
                 <div id="stat-avg-score" class="stat-value">0.0</div>
-                <div class="stat-sub">Seluruh siswa &amp; mapel</div>
+                <div id="stat-top-inline" class="stat-sub">Tertinggi: 0.0</div>
               </div>
-              <div class="stat-card">
-                <div class="stat-label">Nilai Tertinggi</div>
-                <div id="stat-top-score" class="stat-value">0.0</div>
-                <div id="stat-top-student" class="stat-sub">-</div>
+              <div class="stat-card clickable" id="stat-card-third">
+                <div id="stat-third-label" class="stat-label">Akun Guru</div>
+                <div id="stat-third-value" class="stat-value">0</div>
+                <div id="stat-third-sub" class="stat-sub">0 akun aktif</div>
               </div>
-              <div class="stat-card">
+              <div class="stat-card clickable" id="stat-card-year">
                 <div class="stat-label">Tahun Pelajaran</div>
                 <div id="stat-academic-year" class="stat-value">2026/2027</div>
                 <div id="stat-subject-names" class="stat-sub">2 Mapel aktif</div>
               </div>
             </div>
 
-            <!-- Kartu Panel Konten Guru -->
+            <!-- Kartu Panel Konten -->
             <div class="card">
               <!-- SUB-PANEL 1: DATA SISWA & NILAI -->
               <div id="panel-students" class="tab-panel active">
@@ -2180,7 +2276,7 @@
                 </div>
 
                 <div id="unsynced-banner" class="alert alert-warning" role="status">
-                  <span style="flex:1;">Ada perubahan data yang belum dipublikasikan. Buka menu <strong>Sinkronisasi Data</strong> untuk memperbarui data publik siswa.</span>
+                  <span style="flex:1;">Ada perubahan data yang belum dipublikasikan. Buka menu <strong>Sinkronisasi Data</strong> untuk memperbarui data publik.</span>
                   <button id="goto-sync-tab-btn" type="button" class="btn btn-outline btn-sm">Sinkronkan</button>
                 </div>
 
@@ -2217,7 +2313,48 @@
                 </div>
               </div>
 
-              <!-- SUB-PANEL 2: TEMPLATE & IMPOR EXCEL -->
+              <!-- SUB-PANEL 2 (KHUSUS ADMIN): KELOLA AKUN GURU -->
+              <div id="panel-teachers" class="tab-panel admin-only">
+                <div class="panel-title-bar">
+                  <div>
+                    <h2>Kelola Akun Guru</h2>
+                    <p>Tambah akun guru baru, atur username &amp; password guru, atau aktifkan/nonaktifkan akses guru.</p>
+                  </div>
+                  <button id="open-add-teacher-btn" type="button" class="btn btn-primary btn-sm">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+                    Tambah Akun Guru
+                  </button>
+                </div>
+
+                <div class="toolbar">
+                  <div class="toolbar-left">
+                    <div class="input-wrap">
+                      <span class="input-icon">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+                      </span>
+                      <input id="search-teacher-input" class="form-input search-input" type="search" placeholder="Cari nama, username, atau jabatan guru..." />
+                    </div>
+                  </div>
+                </div>
+
+                <div class="table-wrap">
+                  <table>
+                    <thead>
+                      <tr>
+                        <th>No</th>
+                        <th>Nama Lengkap Guru</th>
+                        <th>Username</th>
+                        <th>Jabatan / Kelas</th>
+                        <th>Status</th>
+                        <th style="text-align:right;">Aksi</th>
+                      </tr>
+                    </thead>
+                    <tbody id="teachers-table-body"></tbody>
+                  </table>
+                </div>
+              </div>
+
+              <!-- SUB-PANEL 3: TEMPLATE & IMPOR EXCEL -->
               <div id="panel-excel" class="tab-panel">
                 <div class="panel-title-bar">
                   <div>
@@ -2264,7 +2401,6 @@
                   </div>
                 </div>
 
-                <!-- Pratinjau Hasil Impor -->
                 <div id="import-preview-box" class="import-preview-box">
                   <div class="toolbar" style="margin-bottom:12px;">
                     <div>
@@ -2286,12 +2422,12 @@
                 </div>
               </div>
 
-              <!-- SUB-PANEL 3: MAPEL & PENGATURAN (TERMASUK PENGATURAN TAHUN PELAJARAN) -->
+              <!-- SUB-PANEL 4: PENGATURAN PORTAL -->
               <div id="panel-settings" class="tab-panel">
                 <div class="panel-title-bar">
                   <div>
-                    <h2>Mapel &amp; Pengaturan Portal</h2>
-                    <p>Atur tahun pelajaran, akreditasi, mata pelajaran TKA, dan keamanan akun guru.</p>
+                    <h2>Pengaturan Portal</h2>
+                    <p>Atur tahun pelajaran, akreditasi, mata pelajaran TKA, dan keamanan akun.</p>
                   </div>
                 </div>
 
@@ -2352,12 +2488,12 @@
                     </div>
                   </div>
 
-                  <!-- Ubah Akun Guru -->
+                  <!-- Keamanan Akun (Dinamis: Admin ubah akun Admin; Guru ubah akun dirinya sendiri) -->
                   <div class="panel-box">
-                    <h3>Keamanan Akun Guru</h3>
-                    <p>Ubah username dan password untuk masuk ke Panel Guru. Password disimpan terenkripsi (SHA-256).</p>
+                    <h3 id="creds-card-title">Keamanan Akun Admin</h3>
+                    <p id="creds-card-desc">Ubah username dan password Admin. Password disimpan terenkripsi (SHA-256).</p>
                     <div id="creds-alert" class="alert" role="alert"></div>
-                    <form id="teacher-creds-form">
+                    <form id="account-creds-form">
                       <div class="form-group">
                         <label class="form-label" for="cred-new-username">Username Baru</label>
                         <input id="cred-new-username" class="form-input" type="text" required />
@@ -2370,12 +2506,12 @@
                         <label class="form-label" for="cred-new-password">Password Baru (minimal 6 karakter)</label>
                         <input id="cred-new-password" class="form-input" type="password" minlength="6" required />
                       </div>
-                      <button type="submit" class="btn btn-secondary btn-sm">Perbarui Akun Guru</button>
+                      <button type="submit" class="btn btn-secondary btn-sm">Perbarui Akun</button>
                     </form>
                   </div>
 
-                  <!-- Manajemen Data -->
-                  <div class="panel-box">
+                  <!-- Manajemen Data Portal (Khusus Admin) -->
+                  <div id="admin-data-management-box" class="panel-box admin-only">
                     <h3>Manajemen Data Portal</h3>
                     <p>Gunakan tombol di bawah apabila ingin mengosongkan seluruh data siswa atau memuat ulang data contoh.</p>
                     <div class="btn-row">
@@ -2386,12 +2522,12 @@
                 </div>
               </div>
 
-              <!-- SUB-PANEL 4: SINKRONISASI DATA -->
+              <!-- SUB-PANEL 5: SINKRONISASI DATA -->
               <div id="panel-sync" class="tab-panel">
                 <div class="panel-title-bar">
                   <div>
                     <h2>Sinkronisasi &amp; Publikasi Data</h2>
-                    <p>Publikasikan perubahan nilai dan pengaturan agar langsung tampil di seluruh perangkat siswa.</p>
+                    <p>Publikasikan perubahan akun guru, data siswa, dan tahun pelajaran agar berlaku di semua perangkat.</p>
                   </div>
                 </div>
 
@@ -2429,7 +2565,7 @@
                       <div class="form-group">
                         <label class="form-label" for="sync-token">Token Akses (Opsional untuk Publikasi Langsung)</label>
                         <input id="sync-token" class="form-input" type="password" placeholder="Token akses (hanya disimpan di browser ini)" autocomplete="off" />
-                        <p class="form-hint">Token hanya tersimpan secara lokal di browser guru ini dan tidak pernah ikut terunggah.</p>
+                        <p class="form-hint">Token hanya tersimpan secara lokal di browser ini dan tidak pernah ikut terunggah.</p>
                       </div>
 
                       <div class="btn-row">
@@ -2453,9 +2589,9 @@
                       </button>
                     </div>
                     <ol class="steps-list">
-                      <li>Pastikan seluruh nilai siswa dan <strong>Tahun Pelajaran</strong> sudah benar.</li>
+                      <li>Pastikan daftar akun guru, nilai siswa, dan <strong>Tahun Pelajaran</strong> sudah benar.</li>
                       <li>Klik <strong>Publikasikan Data</strong> (jika token aktif) atau klik <strong>Unduh data-tka.json</strong> untuk mengganti file data secara manual.</li>
-                      <li>Setelah diperbarui, siswa dapat langsung melihat nilai terbaru melalui halaman portal.</li>
+                      <li>Setelah diperbarui, guru dan siswa di perangkat lain langsung menggunakan data terbaru.</li>
                     </ol>
                   </div>
                 </div>
@@ -2478,11 +2614,15 @@
     <div class="mobile-bottom-nav-inner">
       <button id="mob-auth-siswa" type="button" class="mobile-nav-btn active">
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
-        <span>Akun Siswa</span>
+        <span>Siswa</span>
       </button>
       <button id="mob-auth-guru" type="button" class="mobile-nav-btn">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+        <span>Guru</span>
+      </button>
+      <button id="mob-auth-admin" type="button" class="mobile-nav-btn">
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
-        <span>Akun Guru</span>
+        <span>Admin</span>
       </button>
     </div>
   </nav>
@@ -2505,19 +2645,23 @@
     </div>
   </nav>
 
-  <!-- 3. Footer Menu HP untuk Panel Guru -->
-  <nav id="mobile-teacher-nav" class="mobile-bottom-nav" aria-label="Menu Cepat Panel Guru">
+  <!-- 3. Footer Menu HP untuk Dashboard Admin & Panel Guru -->
+  <nav id="mobile-dashboard-nav" class="mobile-bottom-nav" aria-label="Menu Cepat Dashboard">
     <div class="mobile-bottom-nav-inner">
       <button type="button" class="mobile-nav-btn active" data-mob-tab="panel-students">
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg>
         <span>Siswa</span>
       </button>
-      <button type="button" class="mobile-nav-btn" data-mob-tab="panel-excel">
+      <button id="mob-tab-teachers" type="button" class="mobile-nav-btn admin-only" data-mob-tab="panel-teachers">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M19 8v6"/><path d="M22 11h-6"/></svg>
+        <span>Guru</span>
+      </button>
+      <button id="mob-tab-excel" type="button" class="mobile-nav-btn teacher-only" data-mob-tab="panel-excel">
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
         <span>Excel</span>
       </button>
       <button type="button" class="mobile-nav-btn" data-mob-tab="panel-settings">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l-.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
         <span>Atur</span>
       </button>
       <button type="button" class="mobile-nav-btn" data-mob-tab="panel-sync">
@@ -2591,6 +2735,65 @@
     </div>
   </div>
 
+  <!-- ==================== MODAL TAMBAH / EDIT AKUN GURU (ADMIN) ==================== -->
+  <div id="teacher-account-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="teacher-account-modal-title">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h2 id="teacher-account-modal-title">Tambah Akun Guru</h2>
+        <button id="close-teacher-modal-btn" class="modal-close" type="button" aria-label="Tutup jendela">&times;</button>
+      </div>
+      <form id="teacher-account-form">
+        <div class="modal-body">
+          <div id="teacher-account-alert" class="alert alert-error" role="alert"></div>
+          <input type="hidden" id="edit-teacher-id" />
+
+          <div class="form-group">
+            <label class="form-label" for="ta-nama">Nama Lengkap Guru *</label>
+            <input id="ta-nama" class="form-input" type="text" placeholder="Contoh: Siti Aminah, S.Pd." required />
+          </div>
+
+          <div class="form-grid-2">
+            <div class="form-group">
+              <label class="form-label" for="ta-username">Username Guru *</label>
+              <input id="ta-username" class="form-input" type="text" placeholder="Contoh: guru_via" autocomplete="off" required />
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="ta-jabatan">Jabatan / Kelas Ampuan</label>
+              <input id="ta-jabatan" class="form-input" type="text" placeholder="Contoh: Wali Kelas VI A" />
+            </div>
+          </div>
+
+          <div class="form-grid-2">
+            <div class="form-group">
+              <label class="form-label" for="ta-password" id="ta-password-label">Password * (min. 6 karakter)</label>
+              <div class="input-wrap">
+                <span class="input-icon">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+                </span>
+                <input id="ta-password" class="form-input has-trailing" type="password" placeholder="Minimal 6 karakter" autocomplete="new-password" />
+                <button id="toggle-ta-password-btn" class="input-toggle-btn" type="button" aria-label="Tampilkan atau sembunyikan password">
+                  <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+                </button>
+              </div>
+              <p class="form-hint" id="ta-password-hint">Catat password ini untuk diberikan kepada guru yang bersangkutan.</p>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="ta-status">Status Akun</label>
+              <select id="ta-status" class="form-select">
+                <option value="true">Aktif (Dapat Login)</option>
+                <option value="false">Nonaktif (Ditangguhkan)</option>
+              </select>
+            </div>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button id="cancel-teacher-modal-btn" type="button" class="btn btn-outline btn-sm">Batal</button>
+          <button id="save-teacher-account-btn" type="submit" class="btn btn-primary btn-sm">Simpan Akun Guru</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
   <!-- TOAST NOTIFICATIONS -->
   <div id="toast-stack" class="toast-stack" aria-live="polite"></div>
 
@@ -2617,11 +2820,22 @@
           branch: 'main',
           path: 'data-tka.json'
         },
-        teacherAuth: {
-          username: 'guru',
-          // SHA-256 dari "mimbasin2026"
-          passwordHash: '8eda58936fafa322b714d4486b71e66c1157eec549797d2756ee826fb050f19d'
+        adminAuth: {
+          username: 'admin',
+          // SHA-256 dari "adminmim2026"
+          passwordHash: '5485285322f9a62b329dea5128fe487b0d9a3f37655fbf89f5722dcf2c5e4e74'
         },
+        teachers: [
+          {
+            id: 'guru-1',
+            nama: 'Guru MI Muhammadiyah Basin',
+            username: 'guru',
+            // SHA-256 dari "mimbasin2026"
+            passwordHash: '8eda58936fafa322b714d4486b71e66c1157eec549797d2756ee826fb050f19d',
+            jabatan: 'Wali Kelas VI',
+            active: true
+          }
+        ],
         settings: {
           academicYear: '2026/2027',
           accreditation: 'Terakreditasi A'
@@ -2723,12 +2937,14 @@
         subjects: [...PORTAL_DEFAULTS.subjects],
         students: structuredClone(PORTAL_DEFAULTS.sampleStudents),
         settings: { ...PORTAL_DEFAULTS.settings },
-        teacherAuth: { ...PORTAL_DEFAULTS.teacherAuth },
+        adminAuth: { ...PORTAL_DEFAULTS.adminAuth },
+        teachers: structuredClone(PORTAL_DEFAULTS.teachers),
         updatedAt: new Date().toISOString()
       };
 
       let syncConfig = detectInitialSyncConfig();
       let isDirty = false;
+      // currentSession: { role: 'student'|'teacher'|'admin', student?, teacherId?, previewFromRole? }
       let currentSession = null;
       let pendingImport = null;
 
@@ -2786,6 +3002,15 @@
         if (score >= 75) return { label: 'Baik', cls: 'badge-baik' };
         if (score >= 60) return { label: 'Memadai', cls: 'badge-memadai' };
         return { label: 'Perlu Pendampingan', cls: 'badge-bimbingan' };
+      }
+
+      function isAdminSession() {
+        return currentSession && currentSession.role === 'admin';
+      }
+
+      function getActiveTeacherObj() {
+        if (!currentSession || currentSession.role !== 'teacher') return null;
+        return state.teachers.find(t => t.id === currentSession.teacherId) || null;
       }
 
       function showToast(message, type = 'default') {
@@ -2850,11 +3075,12 @@
       function serializePortalData() {
         return {
           portal: 'MI MUHAMMADIYAH BASIN',
-          version: 2,
+          version: 3,
           updatedAt: new Date().toISOString(),
           subjects: state.subjects,
           settings: state.settings,
-          teacherAuth: state.teacherAuth,
+          adminAuth: state.adminAuth,
+          teachers: state.teachers,
           students: state.students
         };
       }
@@ -2880,11 +3106,33 @@
             accreditation: payload.settings.accreditation || PORTAL_DEFAULTS.settings.accreditation
           };
         }
-        if (payload.teacherAuth && payload.teacherAuth.username && payload.teacherAuth.passwordHash) {
-          state.teacherAuth = {
-            username: String(payload.teacherAuth.username).trim(),
-            passwordHash: String(payload.teacherAuth.passwordHash).trim()
+        if (payload.adminAuth && payload.adminAuth.username && payload.adminAuth.passwordHash) {
+          state.adminAuth = {
+            username: String(payload.adminAuth.username).trim(),
+            passwordHash: String(payload.adminAuth.passwordHash).trim()
           };
+        }
+        if (Array.isArray(payload.teachers) && payload.teachers.length) {
+          state.teachers = payload.teachers
+            .filter(t => t && t.username && t.passwordHash)
+            .map((t, i) => ({
+              id: String(t.id || `guru-${i + 1}`),
+              nama: String(t.nama || t.username).trim(),
+              username: String(t.username).trim(),
+              passwordHash: String(t.passwordHash).trim(),
+              jabatan: String(t.jabatan || '').trim(),
+              active: t.active !== false
+            }));
+        } else if (payload.teacherAuth && payload.teacherAuth.username && payload.teacherAuth.passwordHash) {
+          // Migrasi otomatis dari format lama 1 akun guru
+          state.teachers = [{
+            id: 'guru-1',
+            nama: 'Guru MI Muhammadiyah Basin',
+            username: String(payload.teacherAuth.username).trim(),
+            passwordHash: String(payload.teacherAuth.passwordHash).trim(),
+            jabatan: 'Wali Kelas VI',
+            active: true
+          }];
         }
         if (payload.updatedAt) state.updatedAt = payload.updatedAt;
         return true;
@@ -2996,7 +3244,7 @@
       }
 
       /* =========================================================================
-       * NAVIGASI VIEW, SIDEBAR DRAWER & MOBILE BOTTOM NAV
+       * NAVIGASI VIEW, ROLE PERMISSIONS, SIDEBAR & MOBILE BOTTOM NAV
        * ========================================================================= */
       function openSidebarDrawer() {
         $('teacher-sidebar').classList.add('open');
@@ -3008,40 +3256,71 @@
         $('sidebar-overlay').classList.remove('open');
       }
 
+      function applyRoleVisibility() {
+        const admin = isAdminSession();
+        document.querySelectorAll('.admin-only').forEach(el => {
+          el.classList.toggle('is-hidden', !admin);
+        });
+        document.querySelectorAll('.teacher-only').forEach(el => {
+          el.classList.toggle('is-hidden', admin);
+        });
+
+        const badge = $('sidebar-role-badge');
+        if (admin) {
+          $('sidebar-panel-title').textContent = 'Dashboard Admin';
+          badge.textContent = 'Admin';
+          badge.className = 'role-pill-badge role-pill-admin';
+          $('sidebar-user-sub').textContent = `Username: ${state.adminAuth.username}`;
+          $('creds-card-title').textContent = 'Keamanan Akun Admin';
+          $('creds-card-desc').textContent = 'Ubah username dan password Admin. Password disimpan terenkripsi (SHA-256).';
+        } else {
+          const teacher = getActiveTeacherObj();
+          $('sidebar-panel-title').textContent = 'Panel Guru';
+          badge.textContent = 'Guru';
+          badge.className = 'role-pill-badge role-pill-teacher';
+          $('sidebar-user-sub').textContent = teacher ? `${teacher.nama} (${teacher.username})` : 'Akun Guru';
+          $('creds-card-title').textContent = 'Keamanan Akun Saya';
+          $('creds-card-desc').textContent = 'Ubah username atau password akun guru Anda sendiri.';
+        }
+      }
+
       function showView(viewId) {
         closeSidebarDrawer();
         document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
         $(viewId).classList.add('active');
 
-        const isTeacherView = viewId === 'view-teacher';
+        const isDashView = viewId === 'view-dashboard';
         const isStudentView = viewId === 'view-student';
         const isAuthView = viewId === 'view-auth';
 
-        document.body.classList.toggle('mode-hero', !isTeacherView);
+        document.body.classList.toggle('mode-hero', !isDashView);
 
-        // Mobile bottom nav switching
         $('mobile-auth-nav').classList.toggle('visible', isAuthView);
         $('mobile-student-nav').classList.toggle('visible', isStudentView);
-        $('mobile-teacher-nav').classList.toggle('visible', isTeacherView);
-        $('mobile-menu-btn').classList.toggle('show-on-teacher', isTeacherView);
+        $('mobile-dashboard-nav').classList.toggle('visible', isDashView);
+        $('mobile-menu-btn').classList.toggle('show-on-dashboard', isDashView);
 
         const userChip = $('active-user-chip');
         const userLabel = $('active-user-label');
         const logoutBtn = $('topbar-logout-btn');
         const yearChip = $('topbar-year-chip');
 
-        yearChip.style.display = isTeacherView ? 'inline-flex' : 'none';
+        yearChip.style.display = isDashView ? 'inline-flex' : 'none';
 
         if (!currentSession || isAuthView) {
           userChip.style.display = 'none';
           logoutBtn.style.display = 'none';
-        } else if (currentSession.role === 'teacher' && !currentSession.previewFromTeacher) {
-          userLabel.textContent = `Guru: ${state.teacherAuth.username}`;
-          $('sidebar-teacher-user').textContent = `Akun: ${state.teacherAuth.username}`;
+        } else if (isDashView && currentSession.role === 'admin') {
+          userLabel.textContent = `Admin: ${state.adminAuth.username}`;
+          userChip.style.display = 'inline-flex';
+          logoutBtn.style.display = 'inline-flex';
+        } else if (isDashView && currentSession.role === 'teacher') {
+          const t = getActiveTeacherObj();
+          userLabel.textContent = t ? `Guru: ${t.nama}` : 'Guru';
           userChip.style.display = 'inline-flex';
           logoutBtn.style.display = 'inline-flex';
         } else if (currentSession.student) {
-          userLabel.textContent = currentSession.previewFromTeacher
+          userLabel.textContent = currentSession.previewFromRole
             ? `Pratinjau: ${currentSession.student.nama}`
             : currentSession.student.nama;
           userChip.style.display = 'inline-flex';
@@ -3051,26 +3330,33 @@
       }
 
       function switchAuthTab(role) {
-        const isSiswa = role === 'siswa';
-        $('tab-btn-siswa').classList.toggle('active', isSiswa);
-        $('tab-btn-siswa').setAttribute('aria-selected', String(isSiswa));
-        $('tab-btn-guru').classList.toggle('active', !isSiswa);
-        $('tab-btn-guru').setAttribute('aria-selected', String(!isSiswa));
-        $('mob-auth-siswa').classList.toggle('active', isSiswa);
-        $('mob-auth-guru').classList.toggle('active', !isSiswa);
-        $('form-siswa-panel').style.display = isSiswa ? 'block' : 'none';
-        $('form-guru-panel').style.display = isSiswa ? 'none' : 'block';
+        const tabs = [
+          { key: 'siswa', btn: 'tab-btn-siswa', mob: 'mob-auth-siswa', panel: 'form-siswa-panel' },
+          { key: 'guru', btn: 'tab-btn-guru', mob: 'mob-auth-guru', panel: 'form-guru-panel' },
+          { key: 'admin', btn: 'tab-btn-admin', mob: 'mob-auth-admin', panel: 'form-admin-panel' }
+        ];
+        tabs.forEach(t => {
+          const active = t.key === role;
+          $(t.btn).classList.toggle('active', active);
+          $(t.btn).setAttribute('aria-selected', String(active));
+          $(t.mob).classList.toggle('active', active);
+          $(t.panel).style.display = active ? 'block' : 'none';
+        });
         showAlert('student-login-alert', '');
         showAlert('teacher-login-alert', '');
+        showAlert('admin-login-alert', '');
       }
 
-      function switchTeacherTab(targetId) {
+      function switchDashboardTab(targetId) {
+        if (targetId === 'panel-teachers' && !isAdminSession()) {
+          targetId = 'panel-students';
+        }
         document.querySelectorAll('.sidebar-nav-item').forEach(btn => {
           const active = btn.dataset.tab === targetId;
           btn.classList.toggle('active', active);
           btn.setAttribute('aria-selected', String(active));
         });
-        document.querySelectorAll('#mobile-teacher-nav .mobile-nav-btn[data-mob-tab]').forEach(btn => {
+        document.querySelectorAll('#mobile-dashboard-nav .mobile-nav-btn[data-mob-tab]').forEach(btn => {
           btn.classList.toggle('active', btn.dataset.mobTab === targetId);
         });
         document.querySelectorAll('.tab-panel').forEach(p => {
@@ -3085,17 +3371,24 @@
         $('student-nis').value = '';
         $('student-name').value = '';
         $('teacher-password').value = '';
+        $('admin-password').value = '';
         showAlert('student-login-alert', '');
         showAlert('teacher-login-alert', '');
+        showAlert('admin-login-alert', '');
         showView('view-auth');
       }
 
       /* =========================================================================
        * TAMPILAN HASIL TKA SISWA
        * ========================================================================= */
-      function renderStudentResult(student, isPreview = false) {
-        currentSession = { role: isPreview ? 'teacher' : 'student', student, previewFromTeacher: isPreview };
-        $('student-preview-banner').classList.toggle('show', isPreview);
+      function renderStudentResult(student, previewFromRole = null, previewTeacherId = null) {
+        currentSession = {
+          role: previewFromRole || 'student',
+          teacherId: previewTeacherId,
+          student,
+          previewFromRole
+        };
+        $('student-preview-banner').classList.toggle('show', Boolean(previewFromRole));
 
         const year = state.settings.academicYear || '2026/2027';
         const acc = state.settings.accreditation || 'Terakreditasi A';
@@ -3158,7 +3451,7 @@
           }, 60);
         });
 
-        if (!isPreview && stats.avg >= 60) {
+        if (!previewFromRole && stats.avg >= 60) {
           launchGentleConfetti();
         }
       }
@@ -3215,13 +3508,15 @@
       }
 
       /* =========================================================================
-       * PANEL GURU: RENDER STATISTIK, TABEL, MAPEL, PENGATURAN, SINKRONISASI
+       * DASHBOARD ADMIN & PANEL GURU: RENDER
        * ========================================================================= */
-      function renderTeacherDashboard() {
+      function renderDashboard() {
+        applyRoleVisibility();
         syncAcademicYearDisplay();
         renderStats();
         renderClassFilter();
         renderStudentsTable();
+        if (isAdminSession()) renderTeachersTable();
         renderSubjectsPanel();
         renderTemplateColumnsPreview();
         populateSettingsForm();
@@ -3250,8 +3545,21 @@
         $('sidebar-student-count').textContent = String(total);
         $('stat-class-count').textContent = `${classes.size} kelas terdaftar`;
         $('stat-avg-score').textContent = overallAvg.toFixed(1);
-        $('stat-top-score').textContent = total ? topScore.toFixed(1) : '0.0';
-        $('stat-top-student').textContent = total ? topName : 'Belum ada data';
+        $('stat-top-inline').textContent = total ? `Tertinggi: ${topScore.toFixed(1)} (${topName})` : 'Belum ada data';
+
+        const activeTeachers = state.teachers.filter(t => t.active !== false).length;
+        $('sidebar-teacher-count').textContent = String(state.teachers.length);
+
+        if (isAdminSession()) {
+          $('stat-third-label').textContent = 'Akun Guru';
+          $('stat-third-value').textContent = String(state.teachers.length);
+          $('stat-third-sub').textContent = `${activeTeachers} akun aktif`;
+        } else {
+          $('stat-third-label').textContent = 'Nilai Tertinggi';
+          $('stat-third-value').textContent = total ? topScore.toFixed(1) : '0.0';
+          $('stat-third-sub').textContent = total ? topName : 'Belum ada data';
+        }
+
         $('stat-academic-year').textContent = state.settings.academicYear || '2026/2027';
         $('stat-subject-names').textContent = `${state.subjects.length} Mapel: ${state.subjects.join(', ')}`;
       }
@@ -3348,6 +3656,94 @@
         }).join('');
       }
 
+      /* =========================================================================
+       * KHUSUS ADMIN: TABEL & MODAL KELOLA AKUN GURU
+       * ========================================================================= */
+      function renderTeachersTable() {
+        const query = normalizeText($('search-teacher-input').value);
+        const filtered = state.teachers.filter(t => {
+          if (!query) return true;
+          return normalizeText(t.nama).includes(query) ||
+            normalizeText(t.username).includes(query) ||
+            normalizeText(t.jabatan).includes(query);
+        });
+
+        const tbody = $('teachers-table-body');
+        if (!filtered.length) {
+          tbody.innerHTML = `
+            <tr>
+              <td colspan="6">
+                <div class="empty-state">
+                  <h3>${state.teachers.length ? 'Akun guru tidak ditemukan' : 'Belum ada akun guru'}</h3>
+                  <p>${state.teachers.length ? 'Coba ubah kata kunci pencarian.' : 'Klik tombol "Tambah Akun Guru" untuk membuat username dan password guru.'}</p>
+                </div>
+              </td>
+            </tr>
+          `;
+          return;
+        }
+
+        tbody.innerHTML = filtered.map((t, idx) => {
+          const isActive = t.active !== false;
+          return `
+            <tr>
+              <td class="num-cell">${idx + 1}</td>
+              <td><strong>${escapeHtml(t.nama)}</strong></td>
+              <td><span class="mono">${escapeHtml(t.username)}</span></td>
+              <td>${escapeHtml(t.jabatan || '-')}</td>
+              <td>
+                <span class="badge ${isActive ? 'badge-istimewa' : 'badge-bimbingan'}">
+                  ${isActive ? 'Aktif' : 'Nonaktif'}
+                </span>
+              </td>
+              <td style="text-align:right;">
+                <div class="row-actions">
+                  <button type="button" class="btn btn-outline btn-sm" data-t-action="edit" data-tid="${escapeHtml(t.id)}" title="Edit / Reset Password Guru">
+                    Edit / Password
+                  </button>
+                  <button type="button" class="btn btn-secondary btn-sm" data-t-action="toggle" data-tid="${escapeHtml(t.id)}">
+                    ${isActive ? 'Nonaktifkan' : 'Aktifkan'}
+                  </button>
+                  <button type="button" class="btn btn-danger btn-icon" data-t-action="delete" data-tid="${escapeHtml(t.id)}" title="Hapus Akun Guru">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>
+                  </button>
+                </div>
+              </td>
+            </tr>
+          `;
+        }).join('');
+      }
+
+      function openTeacherAccountModal(teacher = null) {
+        showAlert('teacher-account-alert', '');
+        const isEdit = Boolean(teacher);
+        $('teacher-account-modal-title').textContent = isEdit ? 'Edit Akun & Reset Password Guru' : 'Tambah Akun Guru Baru';
+        $('edit-teacher-id').value = isEdit ? teacher.id : '';
+        $('ta-nama').value = isEdit ? teacher.nama : '';
+        $('ta-username').value = isEdit ? teacher.username : '';
+        $('ta-jabatan').value = isEdit ? (teacher.jabatan || '') : '';
+        $('ta-password').value = '';
+        $('ta-password').type = 'password';
+        $('ta-status').value = isEdit ? String(teacher.active !== false) : 'true';
+
+        if (isEdit) {
+          $('ta-password-label').textContent = 'Password Baru (kosongkan jika tetap)';
+          $('ta-password').placeholder = 'Isi untuk reset password';
+          $('ta-password-hint').textContent = 'Kosongkan jika tidak ingin mengubah password guru ini.';
+        } else {
+          $('ta-password-label').textContent = 'Password * (min. 6 karakter)';
+          $('ta-password').placeholder = 'Minimal 6 karakter';
+          $('ta-password-hint').textContent = 'Catat username dan password ini untuk diberikan kepada guru.';
+        }
+
+        $('teacher-account-modal').classList.add('open');
+        setTimeout(() => $('ta-nama').focus(), 50);
+      }
+
+      function closeTeacherAccountModal() {
+        $('teacher-account-modal').classList.remove('open');
+      }
+
       function renderSubjectsPanel() {
         const container = $('subjects-chip-list');
         container.innerHTML = state.subjects.map(subj => `
@@ -3377,7 +3773,12 @@
       function populateSettingsForm() {
         $('set-academic-year').value = state.settings.academicYear || '2026/2027';
         $('set-accreditation').value = state.settings.accreditation || 'Terakreditasi A';
-        $('cred-new-username').value = state.teacherAuth.username || '';
+        if (isAdminSession()) {
+          $('cred-new-username').value = state.adminAuth.username || '';
+        } else {
+          const t = getActiveTeacherObj();
+          $('cred-new-username').value = t ? t.username : '';
+        }
         updateSettingsKopPreview();
       }
 
@@ -3533,7 +3934,7 @@
               ['2. Jangan menghapus baris judul pada kolom NIS, Nama Lengkap Siswa, dan Kelas.'],
               ['3. NIS wajib diisi dan unik untuk setiap siswa.'],
               ['4. Nilai TKA diisi dengan angka skala 0 sampai 100 (contoh: 88 atau 87.5).'],
-              ['5. Simpan file dalam format .xlsx, lalu unggah di Panel Guru → Template & Impor Excel.']
+              ['5. Simpan file dalam format .xlsx, lalu unggah di menu Template & Impor Excel.']
             ];
             const wsGuide = window.XLSX.utils.aoa_to_sheet(guideRows);
             wsGuide['!cols'] = [{ wch: 90 }];
@@ -3747,7 +4148,7 @@
         pendingImport = null;
         $('import-preview-box').classList.remove('show');
         saveLocalState(true);
-        renderTeacherDashboard();
+        renderDashboard();
         showToast(
           mode === 'replace'
             ? `Berhasil mengganti seluruh data dengan ${state.students.length} siswa.`
@@ -3834,7 +4235,7 @@
 
           const payloadStr = JSON.stringify(serializePortalData(), null, 2);
           const body = {
-            message: `Update data nilai TKA (${state.students.length} siswa, TP ${state.settings.academicYear})`,
+            message: `Update data TKA (${state.students.length} siswa, ${state.teachers.length} guru, TP ${state.settings.academicYear})`,
             content: utf8ToBase64(payloadStr),
             branch: syncConfig.branch
           };
@@ -3852,7 +4253,7 @@
           }
 
           clearDirtyFlag();
-          showAlert('sync-alert', `Data berhasil dipublikasikan (${state.students.length} siswa, TP ${state.settings.academicYear}).`, 'success');
+          showAlert('sync-alert', `Data berhasil dipublikasikan (${state.students.length} siswa, ${state.teachers.length} akun guru, TP ${state.settings.academicYear}).`, 'success');
           showToast('Data TKA berhasil dipublikasikan!', 'success');
         } catch (err) {
           showAlert('sync-alert', `Gagal mempublikasikan data: ${err.message}`, 'error');
@@ -3869,12 +4270,18 @@
         // Role tab switcher (Desktop + Mobile Footer Menu)
         $('tab-btn-siswa').addEventListener('click', () => switchAuthTab('siswa'));
         $('tab-btn-guru').addEventListener('click', () => switchAuthTab('guru'));
+        $('tab-btn-admin').addEventListener('click', () => switchAuthTab('admin'));
+
         $('mob-auth-siswa').addEventListener('click', () => {
           switchAuthTab('siswa');
           window.scrollTo({ top: 0, behavior: 'smooth' });
         });
         $('mob-auth-guru').addEventListener('click', () => {
           switchAuthTab('guru');
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+        $('mob-auth-admin').addEventListener('click', () => {
+          switchAuthTab('admin');
           window.scrollTo({ top: 0, behavior: 'smooth' });
         });
 
@@ -3884,9 +4291,17 @@
         $('sidebar-close-btn').addEventListener('click', closeSidebarDrawer);
         $('sidebar-overlay').addEventListener('click', closeSidebarDrawer);
 
-        // Quick jump from sidebar year box to Settings
+        // Quick jumps from KPI stat cards & sidebar year box
         $('sidebar-year-btn').addEventListener('click', () => {
-          switchTeacherTab('panel-settings');
+          switchDashboardTab('panel-settings');
+          setTimeout(() => $('set-academic-year').focus(), 120);
+        });
+        $('stat-card-students').addEventListener('click', () => switchDashboardTab('panel-students'));
+        $('stat-card-third').addEventListener('click', () => {
+          if (isAdminSession()) switchDashboardTab('panel-teachers');
+        });
+        $('stat-card-year').addEventListener('click', () => {
+          switchDashboardTab('panel-settings');
           setTimeout(() => $('set-academic-year').focus(), 120);
         });
 
@@ -3901,18 +4316,19 @@
           $('mob-stu-scores').classList.remove('active');
           $('section-student-ucapan').scrollIntoView({ behavior: 'smooth', block: 'center' });
         });
-        $('mob-stu-logout').addEventListener('click', () => {
-          if (currentSession?.previewFromTeacher) {
-            currentSession = { role: 'teacher' };
-            showView('view-teacher');
-          } else {
-            logout();
-          }
-        });
+        $('mob-stu-logout').addEventListener('click', handleStudentExit);
 
-        // Show/hide password
+        // Show/hide password toggles
         $('toggle-password-btn').addEventListener('click', () => {
           const inp = $('teacher-password');
+          inp.type = inp.type === 'password' ? 'text' : 'password';
+        });
+        $('toggle-admin-password-btn').addEventListener('click', () => {
+          const inp = $('admin-password');
+          inp.type = inp.type === 'password' ? 'text' : 'password';
+        });
+        $('toggle-ta-password-btn').addEventListener('click', () => {
+          const inp = $('ta-password');
           inp.type = inp.type === 'password' ? 'text' : 'password';
         });
 
@@ -3942,10 +4358,10 @@
             return;
           }
 
-          renderStudentResult(found, false);
+          renderStudentResult(found, null, null);
         });
 
-        // Teacher Login
+        // Teacher Login (Multi-Teacher Accounts)
         $('teacher-login-form').addEventListener('submit', (e) => {
           e.preventDefault();
           showAlert('teacher-login-alert', '');
@@ -3957,47 +4373,85 @@
             return;
           }
 
-          if (user.toLowerCase() !== state.teacherAuth.username.toLowerCase() || sha256Hex(pass) !== state.teacherAuth.passwordHash) {
-            showAlert('teacher-login-alert', 'Username atau password salah. Silakan coba kembali.');
+          const passHash = sha256Hex(pass);
+          const matched = state.teachers.find(t =>
+            t.username.toLowerCase() === user.toLowerCase() && t.passwordHash === passHash
+          );
+
+          if (!matched) {
+            showAlert('teacher-login-alert', 'Username atau password salah. Hubungi Admin jika belum memiliki akun guru.');
             return;
           }
 
-          currentSession = { role: 'teacher' };
-          renderTeacherDashboard();
-          showView('view-teacher');
-          showToast(`Selamat datang, ${state.teacherAuth.username}!`, 'success');
+          if (matched.active === false) {
+            showAlert('teacher-login-alert', 'Akun guru ini sedang dinonaktifkan oleh Admin.');
+            return;
+          }
+
+          currentSession = { role: 'teacher', teacherId: matched.id };
+          renderDashboard();
+          switchDashboardTab('panel-students');
+          showView('view-dashboard');
+          showToast(`Selamat datang, ${matched.nama}!`, 'success');
         });
+
+        // Admin Login
+        $('admin-login-form').addEventListener('submit', (e) => {
+          e.preventDefault();
+          showAlert('admin-login-alert', '');
+          const user = $('admin-username').value.trim();
+          const pass = $('admin-password').value;
+
+          if (!user || !pass) {
+            showAlert('admin-login-alert', 'Masukkan username dan password Admin.');
+            return;
+          }
+
+          if (user.toLowerCase() !== state.adminAuth.username.toLowerCase() || sha256Hex(pass) !== state.adminAuth.passwordHash) {
+            showAlert('admin-login-alert', 'Username atau password Admin salah.');
+            return;
+          }
+
+          currentSession = { role: 'admin' };
+          renderDashboard();
+          switchDashboardTab('panel-students');
+          showView('view-dashboard');
+          showToast(`Selamat datang di Dashboard Admin (${state.adminAuth.username})!`, 'success');
+        });
+
+        function handleStudentExit() {
+          if (currentSession?.previewFromRole) {
+            currentSession = {
+              role: currentSession.previewFromRole,
+              teacherId: currentSession.teacherId || null
+            };
+            renderDashboard();
+            showView('view-dashboard');
+          } else {
+            logout();
+          }
+        }
 
         // Logout & Navigation
         $('topbar-logout-btn').addEventListener('click', logout);
         $('sidebar-logout-btn').addEventListener('click', logout);
-        $('student-logout-btn').addEventListener('click', () => {
-          if (currentSession?.previewFromTeacher) {
-            currentSession = { role: 'teacher' };
-            showView('view-teacher');
-          } else {
-            logout();
-          }
-        });
-        $('back-to-teacher-btn').addEventListener('click', () => {
-          currentSession = { role: 'teacher' };
-          showView('view-teacher');
-        });
+        $('student-logout-btn').addEventListener('click', handleStudentExit);
+        $('back-to-dashboard-btn').addEventListener('click', handleStudentExit);
 
-        // Teacher sidebar & mobile bottom menu tabs
+        // Dashboard sidebar & mobile bottom menu tabs
         document.querySelectorAll('.sidebar-nav-item').forEach(btn => {
-          btn.addEventListener('click', () => switchTeacherTab(btn.dataset.tab));
+          btn.addEventListener('click', () => switchDashboardTab(btn.dataset.tab));
         });
-        document.querySelectorAll('#mobile-teacher-nav .mobile-nav-btn[data-mob-tab]').forEach(btn => {
-          btn.addEventListener('click', () => switchTeacherTab(btn.dataset.mobTab));
+        document.querySelectorAll('#mobile-dashboard-nav .mobile-nav-btn[data-mob-tab]').forEach(btn => {
+          btn.addEventListener('click', () => switchDashboardTab(btn.dataset.mobTab));
         });
-        $('goto-sync-tab-btn').addEventListener('click', () => switchTeacherTab('panel-sync'));
+        $('goto-sync-tab-btn').addEventListener('click', () => switchDashboardTab('panel-sync'));
 
-        // Search & Filter
+        // Search & Filter Students
         $('search-student-input').addEventListener('input', renderStudentsTable);
         $('filter-kelas-select').addEventListener('change', renderStudentsTable);
 
-        // Table row actions
+        // Student table actions
         $('students-table-body').addEventListener('click', (e) => {
           const btn = e.target.closest('button[data-action]');
           if (!btn) return;
@@ -4007,17 +4461,119 @@
           if (!student) return;
 
           if (action === 'preview') {
-            renderStudentResult(student, true);
+            renderStudentResult(student, currentSession.role, currentSession.teacherId || null);
           } else if (action === 'edit') {
             openStudentModal(student);
           } else if (action === 'delete') {
             if (confirm(`Hapus data siswa "${student.nama}" (NIS: ${student.nis})?`)) {
               state.students = state.students.filter(s => s.nis !== nis);
               saveLocalState(true);
-              renderTeacherDashboard();
+              renderDashboard();
               showToast(`Data ${student.nama} telah dihapus.`, 'default');
             }
           }
+        });
+
+        // Search & CRUD Teachers (Admin Only)
+        $('search-teacher-input').addEventListener('input', renderTeachersTable);
+        $('open-add-teacher-btn').addEventListener('click', () => openTeacherAccountModal(null));
+        $('close-teacher-modal-btn').addEventListener('click', closeTeacherAccountModal);
+        $('cancel-teacher-modal-btn').addEventListener('click', closeTeacherAccountModal);
+        $('teacher-account-modal').addEventListener('click', (e) => {
+          if (e.target === $('teacher-account-modal')) closeTeacherAccountModal();
+        });
+
+        $('teachers-table-body').addEventListener('click', (e) => {
+          if (!isAdminSession()) return;
+          const btn = e.target.closest('button[data-t-action]');
+          if (!btn) return;
+          const tid = btn.dataset.tid;
+          const action = btn.dataset.tAction;
+          const teacher = state.teachers.find(t => t.id === tid);
+          if (!teacher) return;
+
+          if (action === 'edit') {
+            openTeacherAccountModal(teacher);
+          } else if (action === 'toggle') {
+            teacher.active = teacher.active === false;
+            saveLocalState(true);
+            renderDashboard();
+            showToast(`Akun guru "${teacher.nama}" ${teacher.active ? 'diaktifkan' : 'dinonaktifkan'}.`, 'success');
+          } else if (action === 'delete') {
+            if (confirm(`Hapus akun guru "${teacher.nama}" (username: ${teacher.username})?`)) {
+              state.teachers = state.teachers.filter(t => t.id !== tid);
+              saveLocalState(true);
+              renderDashboard();
+              showToast(`Akun guru "${teacher.nama}" telah dihapus.`, 'default');
+            }
+          }
+        });
+
+        $('teacher-account-form').addEventListener('submit', (e) => {
+          e.preventDefault();
+          if (!isAdminSession()) return;
+          showAlert('teacher-account-alert', '');
+
+          const editId = $('edit-teacher-id').value.trim();
+          const nama = $('ta-nama').value.trim();
+          const username = $('ta-username').value.trim();
+          const jabatan = $('ta-jabatan').value.trim();
+          const password = $('ta-password').value;
+          const active = $('ta-status').value === 'true';
+
+          if (!nama || !username) {
+            showAlert('teacher-account-alert', 'Nama Lengkap Guru dan Username Guru wajib diisi.');
+            return;
+          }
+          if (/\s/.test(username)) {
+            showAlert('teacher-account-alert', 'Username tidak boleh mengandung spasi.');
+            return;
+          }
+
+          const dup = state.teachers.find(t =>
+            t.username.toLowerCase() === username.toLowerCase() && t.id !== editId
+          );
+          if (dup) {
+            showAlert('teacher-account-alert', `Username "${username}" sudah digunakan guru lain.`);
+            return;
+          }
+
+          if (!editId && password.length < 6) {
+            showAlert('teacher-account-alert', 'Password guru baru minimal 6 karakter.');
+            return;
+          }
+          if (editId && password && password.length < 6) {
+            showAlert('teacher-account-alert', 'Password baru minimal 6 karakter.');
+            return;
+          }
+
+          if (editId) {
+            const idx = state.teachers.findIndex(t => t.id === editId);
+            if (idx !== -1) {
+              state.teachers[idx] = {
+                ...state.teachers[idx],
+                nama,
+                username,
+                jabatan,
+                active,
+                passwordHash: password ? sha256Hex(password) : state.teachers[idx].passwordHash
+              };
+            }
+          } else {
+            state.teachers.push({
+              id: `guru-${Date.now()}`,
+              nama,
+              username,
+              jabatan,
+              active,
+              passwordHash: sha256Hex(password)
+            });
+          }
+
+          saveLocalState(true);
+          renderDashboard();
+          closeTeacherAccountModal();
+          showToast(editId ? `Akun guru "${nama}" berhasil diperbarui.` : `Akun guru "${nama}" (${username}) berhasil dibuat.`, 'success');
         });
 
         // Add/Edit Student Modal
@@ -4076,7 +4632,7 @@
           }
 
           saveLocalState(true);
-          renderTeacherDashboard();
+          renderDashboard();
           closeStudentModal();
           showToast(origNis ? `Data ${nama} berhasil diperbarui.` : `Data ${nama} berhasil ditambahkan.`, 'success');
         });
@@ -4119,7 +4675,7 @@
           }
           state.subjects.push(clean);
           saveLocalState(true);
-          renderTeacherDashboard();
+          renderDashboard();
           showToast(`Mata pelajaran "${clean}" ditambahkan.`, 'success');
         }
 
@@ -4144,7 +4700,7 @@
           const target = btn.dataset.removeSubject;
           state.subjects = state.subjects.filter(s => s !== target);
           saveLocalState(true);
-          renderTeacherDashboard();
+          renderDashboard();
           showToast(`Mata pelajaran "${target}" dihapus.`, 'default');
         });
 
@@ -4163,52 +4719,73 @@
           state.settings.academicYear = $('set-academic-year').value.trim() || '2026/2027';
           state.settings.accreditation = $('set-accreditation').value.trim() || 'Terakreditasi A';
           saveLocalState(true);
-          renderTeacherDashboard();
+          renderDashboard();
           showToast(`Tahun Pelajaran ${state.settings.academicYear} berhasil disimpan.`, 'success');
         });
 
-        // Teacher Credentials Update
-        $('teacher-creds-form').addEventListener('submit', (e) => {
+        // Update Account Credentials (Admin updates adminAuth; Teacher updates own teacher record)
+        $('account-creds-form').addEventListener('submit', (e) => {
           e.preventDefault();
           const newUser = $('cred-new-username').value.trim();
           const curPass = $('cred-current-password').value;
           const newPass = $('cred-new-password').value;
 
-          if (sha256Hex(curPass) !== state.teacherAuth.passwordHash) {
-            showAlert('creds-alert', 'Password saat ini tidak sesuai.', 'error');
-            return;
-          }
-          if (!newUser || newPass.length < 6) {
-            showAlert('creds-alert', 'Username wajib diisi dan password baru minimal 6 karakter.', 'error');
+          if (!newUser || /\s/.test(newUser) || newPass.length < 6) {
+            showAlert('creds-alert', 'Username wajib diisi tanpa spasi dan password baru minimal 6 karakter.', 'error');
             return;
           }
 
-          state.teacherAuth.username = newUser;
-          state.teacherAuth.passwordHash = sha256Hex(newPass);
+          if (isAdminSession()) {
+            if (sha256Hex(curPass) !== state.adminAuth.passwordHash) {
+              showAlert('creds-alert', 'Password Admin saat ini tidak sesuai.', 'error');
+              return;
+            }
+            state.adminAuth.username = newUser;
+            state.adminAuth.passwordHash = sha256Hex(newPass);
+            $('active-user-label').textContent = `Admin: ${state.adminAuth.username}`;
+          } else {
+            const teacher = getActiveTeacherObj();
+            if (!teacher) return;
+            if (sha256Hex(curPass) !== teacher.passwordHash) {
+              showAlert('creds-alert', 'Password saat ini tidak sesuai.', 'error');
+              return;
+            }
+            const dup = state.teachers.find(t =>
+              t.username.toLowerCase() === newUser.toLowerCase() && t.id !== teacher.id
+            );
+            if (dup) {
+              showAlert('creds-alert', `Username "${newUser}" sudah dipakai akun guru lain.`, 'error');
+              return;
+            }
+            teacher.username = newUser;
+            teacher.passwordHash = sha256Hex(newPass);
+          }
+
           $('cred-current-password').value = '';
           $('cred-new-password').value = '';
           saveLocalState(true);
-          $('active-user-label').textContent = `Guru: ${state.teacherAuth.username}`;
-          $('sidebar-teacher-user').textContent = `Akun: ${state.teacherAuth.username}`;
+          renderDashboard();
           showAlert('creds-alert', 'Username dan password berhasil diperbarui. Publikasikan data di menu Sinkronisasi Data agar berlaku di semua perangkat.', 'success');
         });
 
-        // Data Management
+        // Data Management (Admin Only)
         $('clear-all-students-btn').addEventListener('click', () => {
+          if (!isAdminSession()) return;
           if (confirm('Yakin ingin menghapus SELURUH data siswa? Pastikan cadangan Excel sudah diunduh jika masih diperlukan.')) {
             state.students = [];
             saveLocalState(true);
-            renderTeacherDashboard();
+            renderDashboard();
             showToast('Seluruh data siswa berhasil dikosongkan.', 'default');
           }
         });
 
         $('reset-demo-data-btn').addEventListener('click', () => {
+          if (!isAdminSession()) return;
           if (confirm('Muat ulang 3 data siswa contoh (Bahasa Indonesia & Matematika)?')) {
             state.subjects = [...PORTAL_DEFAULTS.subjects];
             state.students = structuredClone(PORTAL_DEFAULTS.sampleStudents);
             saveLocalState(true);
-            renderTeacherDashboard();
+            renderDashboard();
             showToast('Data contoh berhasil dimuat ulang.', 'success');
           }
         });
@@ -4226,8 +4803,8 @@
           showAlert('sync-alert', 'Mengambil data terbaru...', 'info');
           const res = await fetchRemoteData(true);
           if (res.loaded) {
-            renderTeacherDashboard();
-            showAlert('sync-alert', `Berhasil memuat data terbaru (${state.students.length} siswa).`, 'success');
+            renderDashboard();
+            showAlert('sync-alert', `Berhasil memuat data terbaru (${state.students.length} siswa, ${state.teachers.length} akun guru).`, 'success');
             showToast('Data terbaru berhasil dimuat.', 'success');
           } else {
             showAlert('sync-alert', 'File data-tka.json belum ditemukan pada sumber data tersebut.', 'warning');

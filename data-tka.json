@@ -1,7 +1,7 @@
 {
-  "portal": "PORTAL TKA MI MUHAMMADIYAH BASIN",
-  "version": 1,
-  "updatedAt": "2026-12-28T00:00:00.000Z",
+  "portal": "MI MUHAMMADIYAH BASIN",
+  "version": 3,
+  "updatedAt": "2026-12-29T00:00:00.000Z",
   "subjects": [
     "Bahasa Indonesia",
     "Matematika"
@@ -10,10 +10,20 @@
     "academicYear": "2026/2027",
     "accreditation": "Terakreditasi A"
   },
-  "teacherAuth": {
-    "username": "guru",
-    "passwordHash": "8eda58936fafa322b714d4486b71e66c1157eec549797d2756ee826fb050f19d"
+  "adminAuth": {
+    "username": "admin",
+    "passwordHash": "5485285322f9a62b329dea5128fe487b0d9a3f37655fbf89f5722dcf2c5e4e74"
   },
+  "teachers": [
+    {
+      "id": "guru-1",
+      "nama": "Guru MI Muhammadiyah Basin",
+      "username": "guru",
+      "passwordHash": "8eda58936fafa322b714d4486b71e66c1157eec549797d2756ee826fb050f19d",
+      "jabatan": "Wali Kelas VI",
+      "active": true
+    }
+  ],
   "students": [
     {
       "nis": "2026001",
